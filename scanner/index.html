@@ -142,7 +142,7 @@ async function call(action, extra) {
     res = await fetch(API, Object.assign({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, key: KEY }, extra || {})), redirect: 'follow' }, ctrl ? { signal: ctrl.signal } : {}));
   } finally { clearTimeout(timer); }
   const data = await res.json();
-  if (data.code === 'denied') { gate('Эта ссылка больше не работает. Возьмите новую в чате организаторов (в таблице: BallPass → «Ссылка для сканера»).'); throw new Error('denied'); }
+  if (data.code === 'denied') { gate('Эта ссылка не подходит (код ' + String(KEY).slice(0, 6) + '…). Откройте ссылку заново из таблицы: BallPass → «Ссылка для сканера» — коды должны совпасть.'); throw new Error('denied'); }
   return data;
 }
 
