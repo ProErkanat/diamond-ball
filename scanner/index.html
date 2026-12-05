@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a0d">
+<title>Сканер · Diamond Ball</title>
+<style>
+  :root { --ink: #0b0a0d; --panel: #16131a; --ivory: #eef2f7; --muted: #9aa4b2; --gold: #b8c4d6; --gold-hi: #eef4fc; --rule: rgba(184,196,214,.28);
+          --ok: #1f9d55; --bad: #c8372d; --warn: #b7791f; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--ivory); font: 400 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; }
+  .app { display: flex; flex-direction: column; height: 100%; padding-top: env(safe-area-inset-top); }
+  header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+  .mono { font: 600 14px Georgia, serif; letter-spacing: .24em; color: var(--gold-hi); white-space: nowrap; }
+  .who { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+  .count { font: 700 15px system-ui; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .count small { font-weight: 400; color: var(--muted); }
+  .bar2 { display: flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: 13px; border-bottom: 1px solid var(--rule); }
+  .sync { padding: 3px 10px; border-radius: 999px; background: rgba(31,157,85,.18); color: #7fe0a8; white-space: nowrap; }
+  .sync.wait { background: rgba(183,121,31,.2); color: #f3c26b; }
+  .sync.off { background: rgba(200,55,45,.2); color: #ff9b92; }
+  .listinfo { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tbtn { border: 1px solid var(--rule); background: none; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  nav button { background: none; border: 0; padding: 12px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; }
+  nav button.on { color: var(--ivory); border-bottom-color: var(--gold); }
+  main { flex: 1; position: relative; overflow: hidden; }
+  .pane[hidden] { display: none !important; }
+
+  /* camera */
+  #cam { position: absolute; inset: 0; background: #000; }
+  video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame { position: absolute; left: 50%; top: 50%; width: min(72vw, 52vh); aspect-ratio: 1; transform: translate(-50%, -50%);
+           border-radius: 18px; box-shadow: 0 0 0 9999px rgba(0,0,0,.42); outline: 3px solid rgba(238,244,252,.85); pointer-events: none; }
+  .camhint { position: absolute; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; color: #ddd; text-shadow: 0 1px 3px #000; }
+  .start { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; padding: 24px; }
+  .big { border: 0; border-radius: 999px; padding: 16px 28px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #0c0f14; cursor: pointer; }
+  .note { color: var(--muted); font-size: 14px; max-width: 34ch; margin: 0 auto; }
+
+  /* search */
+  #search { position: absolute; inset: 0; overflow: auto; padding: 14px 14px calc(20px + env(safe-area-inset-bottom)); }
+  #q { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--rule); background: #121016; color: var(--ivory); font-size: 17px; }
+  #q:focus { outline: none; border-color: var(--gold); }
+  .res { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .res li { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--rule); border-radius: 10px; background: #121016; }
+  .res .t { flex: 1; min-width: 0; }
+  .res .n { font-weight: 700; }
+  .res .m { font-size: 13px; color: var(--muted); }
+  .res .in { color: #ff9b92; }
+  .res button { border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 700; background: var(--gold); color: #0c0f14; cursor: pointer; white-space: nowrap; }
+  .res button[disabled] { background: #333; color: #888; }
+
+  /* result overlay */
+  #ov { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; text-align: center; padding: 24px; gap: 10px; }
+  #ov[hidden] { display: none; }
+  #ov.ok { background: var(--ok); } #ov.bad { background: var(--bad); } #ov.warn { background: var(--warn); }
+  #ov .ic { font-size: 84px; line-height: 1; font-weight: 800; }
+  #ov .ti { font-size: 30px; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; }
+  #ov .nm { font-size: 34px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+  #ov .sub { font-size: 20px; opacity: .95; }
+  #ov .tap { margin-top: 18px; font-size: 14px; opacity: .8; }
+
+  /* gate (no key / denied) */
+  .gate[hidden], .start[hidden] { display: none !important; }
+  .gate { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 28px; gap: 12px; }
+  .gate h1 { margin: 0; font: 500 30px Georgia, serif; color: var(--gold-hi); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="mono">D · B</span>
+    <span class="who" id="who">Сканер</span>
+    <span class="count" id="count">0 <small>/ 0</small></span>
+  </header>
+  <div class="bar2">
+    <span class="sync" id="sync">✓ сохранено</span>
+    <span class="listinfo" id="listinfo">список не загружен</span>
+    <button class="tbtn" id="refresh" type="button">Обновить</button>
+  </div>
+  <nav><button type="button" class="on" data-tab="cam">Камера</button><button type="button" data-tab="search">Поиск</button></nav>
+  <main>
+    <section class="pane" id="cam">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="frame" aria-hidden="true"></div>
+      <div class="camhint" id="camhint">Наведите рамку на QR-код</div>
+      <div class="start" id="start">
+        <button class="big" id="startBtn" type="button">Включить камеру</button>
+        <p class="note" id="startNote">Разрешите доступ к камере. Экран не будет гаснуть, пока сканер открыт.</p>
+      </div>
+    </section>
+    <section class="pane" id="search" hidden>
+      <input id="q" type="search" placeholder="Фамилия, имя или номер VB-…" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <ul class="res" id="res"></ul>
+      <p class="note" id="resNote" style="margin-top:14px">Если QR не читается: найдите гостя по фамилии и нажмите «Впустить».</p>
+    </section>
+    <section class="gate" id="gate" hidden>
+      <h1>Нужна ссылка сканера</h1>
+      <p class="note" id="gateText">Откройте ссылку сканера из чата организаторов (в таблице: BallPass → «Ссылка для сканера»).</p>
+    </section>
+  </main>
+</div>
+<div id="ov" hidden role="alert"><div class="ic" id="ovIc"></div><div class="ti" id="ovTi"></div><div class="nm" id="ovNm"></div><div class="sub" id="ovSub"></div><div class="tap">нажмите, чтобы продолжить</div></div>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="jsQR.js"></script>
+<script>
+'use strict';
+const API = window.BALLPASS_API || '';
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const mem = {}; // storage fallback when localStorage is blocked
+const storage = (() => { try { localStorage.setItem('vb.t', '1'); localStorage.removeItem('vb.t'); return localStorage; }
+  catch (e) { return { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } }; } })();
+const core = ScanCore.createCore(storage);
+
+// ---------- key from the personal link (#k=…), then hidden from the address bar ----------
+const m = location.hash.match(/k=([0-9a-f]{64})/);
+if (m) { store.set('vb.key', m[1]); history.replaceState(null, '', location.pathname); }
+const KEY = store.get('vb.key');
+// A new personal link opened in the same tab only changes the #hash: take the new key and restart.
+addEventListener('hashchange', () => {
+  const k = location.hash.match(/k=([0-9a-f]{64})/);
+  if (k) { store.set('vb.key', k[1]); history.replaceState(null, '', location.pathname); location.reload(); }
+});
+
+// ---------- network ----------
+let online = true;
+const TIMEOUT_MS = window.BALLPASS_TIMEOUT_MS || 15000;   // a stalled request must never block syncing for the night
+async function call(action, extra) {
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), TIMEOUT_MS) : 0;
+  let res;
+  try {
+    res = await fetch(API, Object.assign({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, key: KEY }, extra || {})), redirect: 'follow' }, ctrl ? { signal: ctrl.signal } : {}));
+  } finally { clearTimeout(timer); }
+  const data = await res.json();
+  if (data.code === 'denied') { gate('Эта ссылка больше не работает. Возьмите новую в чате организаторов (в таблице: BallPass → «Ссылка для сканера»).'); throw new Error('denied'); }
+  return data;
+}
+
+function paintHeader() {
+  const s = core.stats();
+  $('count').innerHTML = s.inside + ' <small>/ ' + s.total + ' внутри</small>';
+  const n = core.pending().length, el = $('sync');
+  el.className = 'sync' + (!online ? ' off' : n ? ' wait' : '');
+  el.textContent = !online ? (n ? 'нет сети · ' + n + ' ждут' : 'нет сети') : n ? n + ' не синхронизировано' : '✓ синхронизировано';
+  const at = core.listAt();
+  $('listinfo').textContent = core.size() ? 'список: ' + core.size() + (at ? ' · ' + new Date(at).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }) : '') : 'список не загружен';
+}
+
+async function refreshList() {
+  try {
+    const d = await call('list');
+    if (d.ok) { core.setList(d.tickets, d.at); online = true; }
+  } catch (e) { if (e.message !== 'denied') online = false; }
+  paintHeader();
+}
+
+let syncing = false;
+async function syncNow() {
+  const items = core.pending().slice(0, 200);
+  if (syncing || !items.length) return;
+  syncing = true;
+  try {
+    const d = await call('admit', { items });
+    if (d.ok) { core.ack(d.results); online = true; }
+  } catch (e) { if (e.message !== 'denied') online = false; }
+  finally { syncing = false; }
+  paintHeader();
+}
+
+// ---------- result overlay ----------
+let ovTimer = 0, ovOpen = false;
+function beep(ok) {
+  try {
+    const a = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    const o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = ok ? 1046 : 220; o.type = ok ? 'sine' : 'square';
+    g.gain.setValueAtTime(.18, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + (ok ? .18 : .45));
+    o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + (ok ? .2 : .5));
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate(ok ? 60 : [120, 80, 120]); } catch (e) {}
+}
+function who(t) { return t.c === 'Гость' ? 'Гость' + (t.inv ? ' · пригласил(а) ' + t.inv : '') : 'Класс ' + t.c; }
+function showResult(r) {
+  const ov = $('ov');
+  let cls, ic, ti, nm = '', sub = '';
+  if (r.kind === 'ok') { cls = 'ok'; ic = '✓'; ti = 'Проходите'; nm = r.ticket.n; sub = who(r.ticket); }
+  else if (r.kind === 'used') { cls = 'bad'; ic = '✕'; ti = 'Уже вошёл в ' + r.time; nm = r.ticket.n; sub = who(r.ticket) + ' · ' + r.ticket.id; }
+  else if (r.kind === 'revoked') { cls = 'bad'; ic = '✕'; ti = 'Билет недействителен'; nm = r.ticket.n; sub = 'Оплата отклонена или билет отозван · ' + r.ticket.id; }
+  else { cls = 'warn'; ic = '?'; ti = 'Не найден'; nm = ''; sub = core.size() ? 'Это не билет Diamond Ball. Найдите гостя по фамилии.' : 'Список не загружен: нажмите «Обновить».'; }
+  ov.className = cls; $('ovIc').textContent = ic; $('ovTi').textContent = ti; $('ovNm').textContent = nm; $('ovSub').textContent = sub;
+  ov.hidden = false; ovOpen = true;
+  beep(r.kind === 'ok');
+  clearTimeout(ovTimer);
+  ovTimer = setTimeout(closeResult, r.kind === 'ok' ? 1600 : 3000);
+  paintHeader();
+  if (r.kind === 'ok') syncNow();
+}
+function closeResult() { clearTimeout(ovTimer); $('ov').hidden = true; ovOpen = false; }
+$('ov').addEventListener('click', closeResult);
+
+// ---------- camera + decoding ----------
+const video = $('video');
+let detector = null, busy = false, stream = null;
+const repeats = ScanCore.createRepeatFilter(5000);
+const canvas = document.createElement('canvas');
+const c2d = canvas.getContext('2d', { willReadFrequently: true });
+
+async function pickDetector() {
+  try {
+    if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) return new BarcodeDetector({ formats: ['qr_code'] });
+  } catch (e) {}
+  return null;
+}
+
+/** One frame → decoded text or ''. Native detector when the phone has one (Android Chrome), else jsQR on the centre square. */
+async function decodeFrame() {
+  const vw = video.videoWidth, vh = video.videoHeight;
+  if (!vw || !vh) return '';
+  if (detector) {
+    const codes = await detector.detect(video);
+    return codes.length ? codes[0].rawValue : '';
+  }
+  const side = Math.floor(Math.min(vw, vh) * 0.8), size = Math.min(480, side);
+  canvas.width = canvas.height = size;
+  c2d.drawImage(video, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, size, size);
+  const img = c2d.getImageData(0, 0, size, size);
+  const code = jsQR(img.data, size, size, { inversionAttempts: 'dontInvert' });
+  return code ? code.data : '';
+}
+
+async function loop() {
+  if (stream && !busy && !ovOpen && !$('cam').hidden) {
+    busy = true;
+    try {
+      const text = await decodeFrame();
+      if (text && !repeats.isRepeat(text, Date.now())) showResult(core.check(text));
+    } catch (e) { /* a bad frame: try the next one */ }
+    busy = false;
+  }
+  requestAnimationFrame(loop);
+}
+
+async function startCamera() {
+  $('startNote').textContent = 'Запускаем камеру…';
+  try {
+    beep.ctx = beep.ctx || new (window.AudioContext || window.webkitAudioContext)(); // unlock sound on iPhone (needs a tap)
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    video.srcObject = stream;
+    await video.play();
+    const track = stream.getVideoTracks()[0];
+    try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
+    detector = await pickDetector();
+    $('start').hidden = true;
+    $('camhint').textContent = 'Наведите рамку на QR-код' + (detector ? '' : ' · держите ровно');
+    keepAwake();
+  } catch (e) {
+    stream = null;
+    $('startNote').textContent = 'Камера недоступна: ' + (e && e.name === 'NotAllowedError' ? 'разрешите доступ к камере в настройках браузера.' : (e && e.message || e)) + ' Можно пускать через «Поиск».';
+  }
+}
+$('startBtn').addEventListener('click', startCamera);
+
+let wake = null;
+async function keepAwake() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { keepAwake(); refreshList(); syncNow(); } });
+
+// ---------- tabs + search ----------
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  $('cam').hidden = b.dataset.tab !== 'cam';
+  $('search').hidden = b.dataset.tab !== 'search';
+  if (b.dataset.tab === 'search') setTimeout(() => $('q').focus(), 50);
+}));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function paintSearch() {
+  const found = core.search($('q').value);
+  $('res').innerHTML = found.map(t => '<li><div class="t"><div class="n">' + esc(t.n) + '</div><div class="m">' + esc(who(t)) + ' · ' + esc(t.id) +
+    (t.s === 'R' ? ' · <span class="in">недействителен</span>' : t.e ? ' · <span class="in">вошёл в ' + esc(t.e) + '</span>' : '') + '</div></div>' +
+    '<button type="button" data-t="' + esc(t.t) + '"' + (t.s === 'R' || t.e ? ' disabled' : '') + '>Впустить</button></li>').join('');
+}
+$('q').addEventListener('input', paintSearch);
+$('res').addEventListener('click', e => {
+  const t = e.target.closest('button[data-t]');
+  if (!t || t.disabled) return;
+  showResult(core.check(t.dataset.t));
+  paintSearch();
+});
+$('refresh').addEventListener('click', async () => { $('refresh').disabled = true; await refreshList(); await syncNow(); $('refresh').disabled = false; paintSearch(); });
+
+// ---------- gate ----------
+function gate(text) {
+  $('gate').hidden = false; $('cam').hidden = true; $('search').hidden = true;
+  document.querySelector('nav').hidden = true;
+  $('gateText').textContent = text;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+}
+
+// ---------- start ----------
+async function boot() {
+  paintHeader();
+  if (!API) return gate('В scanner/config.js не указан адрес веб-приложения.');
+  if (!KEY) return gate('Откройте ссылку сканера из чата организаторов (в таблице: BallPass → «Ссылка для сканера»).');
+  try { const p = await call('ping'); if (p.ok) $('who').textContent = p.organizer === 'Сканер' ? 'Сканер готов' : 'Сканирует: ' + p.organizer; online = true; }
+  catch (e) { if (e.message === 'denied') return; online = false; $('who').textContent = 'нет сети · работаем по сохранённому списку'; }
+  await refreshList();
+  syncNow();
+  setInterval(syncNow, 3000);
+  setInterval(refreshList, 15000);   // several phones scan at once: learn about each other's entries quickly
+  requestAnimationFrame(loop);
+}
+boot();
+</script>
+</body>
+</html>

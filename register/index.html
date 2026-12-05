@@ -1,0 +1,882 @@
+<title>Регистрация · Diamond Ball 2027</title>
+<meta name="description" content="Регистрация на Diamond Ball 2027 · NIS Astana">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+  /* BallPass registration form for the Diamond Ball: the ball site's night-and-diamond world, one card per state. */
+  :root {
+    --ink: #0b0a0d; --panel: #141218; --ivory: #eef2f7; --muted: #9aa4b2;
+    --gold: #b8c4d6; --gold-hi: #eef4fc; --rule: rgba(184, 196, 214, .28);
+    --bad: #e29a8e; --bad-bg: rgba(226, 154, 142, .09);
+    --paper: #ffffff; --paper-ink: #202124; --paper-muted: #5f6368; --paper-rule: #e3e3e6;
+    --grid: #dadce0; --sheet-head: #f1f3f4; --g-ok: #d9ead3; --g-bad: #f4cccc; --g-wait: #fff2cc;
+    --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --caps: "Cinzel", Georgia, serif;
+    --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --plain: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --ease: cubic-bezier(.2, .9, .25, 1);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--ink); color: var(--ivory); font: 400 16px/1.6 var(--body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background: linear-gradient(180deg, rgba(11,10,13,.72), rgba(11,10,13,.9)), url("../bg-chandelier.jpg") center / cover; opacity: .9; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  /* ---------- top bar ---------- */
+  header.top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+    background: rgba(11, 10, 13, .82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .toprow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .mono { font: 600 14px var(--caps); letter-spacing: .28em; color: var(--gold-hi); white-space: nowrap; }
+  .mono small { font: 500 11px var(--body); letter-spacing: .12em; color: var(--muted); margin-left: 10px; text-transform: uppercase; }
+  .langbox { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .langs { display: flex; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; }
+  .langs button { border: 0; background: none; color: var(--muted); font: 600 12px var(--body); letter-spacing: .08em; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+  .langs button.on { background: var(--gold); color: var(--ink); }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 10px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a { flex: none; text-decoration: none; padding: 10px 14px 12px; font: 600 13px var(--body); color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tabs a b { font: 500 12px var(--caps); color: var(--gold); margin-right: 6px; }
+  .tabs a.on { color: var(--ivory); border-bottom-color: var(--gold); }
+
+  /* ---------- stage layout ---------- */
+  .stage { display: block; padding-block: 32px 64px; }
+  .screen { min-width: 0; }
+  .view[hidden] { display: none !important; }
+
+  /* ---------- website card (form + success) ---------- */
+  .card {
+    position: relative; max-width: 600px; margin: 0 auto; padding: clamp(28px, 5vw, 48px) clamp(18px, 4vw, 44px);
+    border: 1px solid var(--rule); border-radius: 4px;
+    background: linear-gradient(180deg, rgba(20, 18, 24, .88), rgba(11, 10, 13, .82));
+  }
+  .card::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(184, 196, 214, .14); border-radius: 2px; pointer-events: none; }
+  .badges { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 22px; }
+  .badges .nis { height: 36px; width: auto; } .badges .sc { height: 42px; width: auto; }
+  .badges .x { font: 400 18px var(--display); color: var(--muted); }
+  .card .kicker { text-align: center; font: 500 11px var(--caps); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+  .card h2 { text-align: center; margin: 8px 0 6px; font: 500 clamp(36px, 7vw, 48px)/1.05 var(--display); text-wrap: balance; }
+  .card h2 em { color: var(--gold-hi); }
+  .card .lead { text-align: center; color: var(--muted); font-size: 15px; margin: 0 auto 22px; max-width: 42ch; }
+
+  .greet { margin: 0 0 18px; font-size: 15px; color: #d6dde6; }
+  .greet p { margin: 0 0 8px; } .greet p:last-child { margin: 0; }
+  .greet b { color: var(--ivory); }
+  /* Положение slot: a document row that becomes a real link once the PDF arrives */
+  .doc { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 6px;
+         background: rgba(184, 196, 214, .06); text-decoration: none; color: inherit; }
+  .doc svg { flex: none; width: 34px; height: 42px; }
+  .doc .t { min-width: 0; flex: 1; }
+  .doc .t strong { display: block; font: 500 20px/1.2 var(--display); color: var(--ivory); }
+  .doc .t span { font-size: 13px; color: var(--muted); }
+  .doc .soon { flex: none; padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--gold); color: var(--gold-hi); font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase; }
+  /* who the ticket is for: NIS student or outside guest */
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--rule); border-radius: 999px; }
+  .seg label { position: relative; text-align: center; padding: 10px 12px; border-radius: 999px; cursor: pointer; font: 600 13.5px/1.3 var(--body); color: var(--muted);
+               letter-spacing: 0; text-transform: none; transition: background .25s var(--ease), color .25s var(--ease); }
+  .seg label.on { background: var(--gold); color: var(--ink); }
+  .seg label:focus-within { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .inviter { margin: 0; padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 6px; display: grid; gap: 14px; min-width: 0; }
+  .inviter legend { padding: 0 8px; font: 600 12px var(--caps); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .row2.one { grid-template-columns: 1fr; }
+  /* price ladder: Early Bird → Regular Bird → Last Chance */
+  .tiers { list-style: none; margin: 12px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tiers li { min-width: 0; padding: 10px 12px; border: 1px solid rgba(184, 196, 214, .2); border-radius: 6px; }
+  .tiers b { display: block; font: 700 10.5px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tiers .a { display: block; font: 600 21px/1.25 var(--display); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .tiers .w { font-size: 12px; color: var(--muted); }
+  .tiers li.on { border-color: var(--gold); background: rgba(184, 196, 214, .12); }
+  .tiers li.on b, .tiers li.on .w { color: var(--gold-hi); }
+  .tiers li.past { opacity: .45; }
+  .tiers li.past .a { text-decoration: line-through; }
+  .pay .ref { font-size: 14px; color: var(--ivory); }
+  .pay .ref b { color: var(--gold-hi); }
+  .warn { position: relative; margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--bad); border-radius: 6px; background: var(--bad-bg);
+          text-align: center; font: 800 13.5px/1.5 var(--body); letter-spacing: .03em; text-transform: uppercase; color: var(--ivory); }
+  .warn strong { display: block; margin-top: 6px; color: var(--bad); font-size: 15px; letter-spacing: .06em; }
+
+  form { display: grid; gap: 18px; position: relative; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+  .field label, .field .lbl { font: 600 12px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-hi); }
+  .field input[type=text], .field input[type=email], .field input[type=tel], .field select {
+    width: 100%; padding: 13px 14px; border-radius: 6px; border: 1px solid var(--rule); background: rgba(11, 10, 13, .6);
+    color: var(--ivory); font: 500 16px var(--body); transition: border-color .25s var(--ease);
+  }
+  .field select option { background: var(--panel); }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 196, 214, .18); }
+  .hint { font-size: 13px; color: var(--muted); }
+  .err { font-size: 13px; color: var(--bad); }
+  .field.bad input, .field.bad .drop, .field.bad select, .agree.bad { border-color: var(--bad); }
+  .sel2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* payment terms */
+  .pay { border: 1px solid var(--rule); border-radius: 6px; background: rgba(184, 196, 214, .05); overflow: hidden; }
+  .pay-h { padding: 12px 16px; font: 600 12px var(--caps); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--rule); }
+  .pay-sec { padding: 14px 16px; border-bottom: 1px solid rgba(184, 196, 214, .14); }
+  .pay-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .pay .num { font: 600 26px/1.1 var(--display); letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums; }
+  .pay .who { font-size: 14px; color: var(--muted); }
+  .pay .k { font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .pay .price { font: 600 30px/1 var(--display); color: var(--gold-hi); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .copy { flex: none; border: 1px solid var(--gold); background: none; color: var(--gold-hi); border-radius: 999px; padding: 7px 14px; font: 700 11.5px var(--body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .copy.done { background: var(--gold); color: var(--ink); }
+  .cm { display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; flex-wrap: wrap; }
+  .cm code { flex: 1 1 180px; min-width: 0; padding: 10px 12px; border-radius: 6px; border: 1px dashed var(--gold); background: rgba(11, 10, 13, .55);
+             font: 600 16px var(--body); color: var(--ivory); overflow-wrap: anywhere; }
+  .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .rules li { position: relative; padding-left: 20px; font-size: 14px; color: #d6dde6; }
+  .rules li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-size: 10px; color: var(--gold); }
+  .rules b { color: var(--ivory); }
+  .pay details summary { cursor: pointer; font: 600 14px var(--body); color: var(--gold-hi); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  .pay details summary::-webkit-details-marker { display: none; }
+  .pay details summary::after { content: "+"; font: 400 20px/1 var(--display); color: var(--gold); transition: transform .3s var(--ease); }
+  .pay details[open] summary::after { transform: rotate(45deg); }
+  .pay details .rules { margin-top: 10px; }
+  .norefund { padding: 12px 16px; text-align: center; font: 800 14px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--bad); background: var(--bad-bg); }
+
+  .drop { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px dashed var(--gold); border-radius: 6px; cursor: pointer; background: rgba(11, 10, 13, .4); }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .drop .ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold-hi); font: 500 18px var(--display); }
+  .drop .t { min-width: 0; }
+  .drop .t strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .drop .t span { font-size: 13px; color: var(--muted); }
+  .agree { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .agree input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none;
+         border-radius: 999px; padding: 15px 26px; font: 700 13px var(--body); letter-spacing: .12em; text-transform: uppercase;
+         transition: transform .1s ease-out, box-shadow .3s var(--ease); }
+  .btn:active { transform: scale(.97); }
+  .btn-gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #0c0f14; box-shadow: 0 8px 30px -10px rgba(184, 196, 214, .6); }
+  .btn-line { border: 1px solid var(--rule); color: var(--ivory); background: none; }
+  .btn[disabled] { opacity: .75; cursor: progress; }
+  .progress { height: 3px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--gold-hi); transition: width .2s linear; }
+  .fine { font-size: 12.5px; color: var(--muted); text-align: center; margin: 0; }
+
+  /* success */
+  .seal { width: 76px; height: 76px; margin: 0 auto 18px; display: block; }
+  .summary { margin: 0 0 22px; border-top: 1px solid var(--rule); }
+  .summary div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(184, 196, 214, .14); }
+  .summary dt { font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .summary dd { margin: 0; font: 500 19px/1.3 var(--display); overflow-wrap: anywhere; }
+  .next { padding: 14px 16px; border-left: 2px solid var(--gold); background: rgba(184, 196, 214, .07); font-size: 14.5px; margin-bottom: 22px; }
+  .next p { margin: 0 0 6px; } .next p:last-child { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; padding-top: 26px; }
+  }
+  @media (max-width: 460px) {
+    .row2 { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .facts div + div { border-left: 0; border-top: 1px solid var(--paper-rule); }
+    .summary div { grid-template-columns: 1fr; gap: 2px; }
+    .mail-body { padding: 12px; }
+    .mbanner .vb { font-size: 38px; }
+    .pay .num { font-size: 23px; }
+  }
+  @media (max-width: 380px) { .tiers { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .field input, .pay details summary::after { transition: none; }
+    tr.new td { animation: none !important; }
+  }
+
+  /* real site additions */
+  .mono { text-decoration: none; }
+  .card .state { text-align: center; color: #d6dde6; font-size: 15px; margin: 0 auto 22px; max-width: 44ch; }
+  .spinner { width: 34px; height: 34px; margin: 10px auto 18px; border-radius: 50%; border: 2px solid var(--rule); border-top-color: var(--gold-hi); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .formerr { padding: 12px 14px; border: 1px solid var(--bad); border-radius: 6px; background: var(--bad-bg); color: var(--ivory); font-size: 14px; }
+  .formerr[hidden] { display: none; }
+  .progress i.run { animation: crawl 14s cubic-bezier(.1, .7, .3, 1) forwards; }
+  @keyframes crawl { from { width: 4%; } to { width: 92%; } }
+  @media (prefers-reduced-motion: reduce) { .spinner, .progress i.run { animation: none; } }
+
+  /* Diamond Ball: warm photos and gold logos rendered as silver/ice */
+  .bg, .bgstack .bg { filter: grayscale(1) contrast(1.08) brightness(.88); }
+  .badges img { filter: grayscale(1) brightness(1.65) contrast(.92); }
+</style>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <a class="mono" href="../">D · B</a>
+      <div class="langbox">
+        <div class="langs" role="group" aria-label="Язык · Тіл · Language">
+          <button type="button" data-l="kk">KZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="view stage" data-v="loading">
+    <div class="screen"><div class="card">
+      <div class="badges"><img class="nis" src="../nis.png" alt="Nazarbayev Intellectual School"><span class="x" aria-hidden="true">×</span><img class="sc" src="../sc.png" alt="Student Council"></div>
+      <div class="kicker" data-i="vb"></div>
+      <div class="spinner" aria-hidden="true"></div>
+    </div></div>
+  </section>
+
+  <section class="view stage" data-v="closed" hidden>
+    <div class="screen"><div class="card">
+      <div class="badges"><img class="nis" src="../nis.png" alt="Nazarbayev Intellectual School"><span class="x" aria-hidden="true">×</span><img class="sc" src="../sc.png" alt="Student Council"></div>
+      <div class="kicker" data-i="vb"></div>
+      <h2 data-i="closedT"></h2>
+      <p class="state" data-i="closedP"></p>
+      <div class="ctas"><a class="btn btn-line" href="../" data-i="dHome"></a></div>
+    </div></div>
+  </section>
+
+  <section class="view stage" data-v="error" hidden>
+    <div class="screen"><div class="card">
+      <div class="kicker" data-i="vb"></div>
+      <p class="state" data-i="loadErr"></p>
+      <div class="ctas"><button class="btn btn-gold" type="button" id="retryBtn" data-i="retry"></button></div>
+    </div></div>
+  </section>
+
+  <!-- ================= I. FORM ================= -->
+  <section class="view stage" data-v="form" hidden>
+    <div class="screen">
+      <div class="card">
+        <div class="badges">
+          <img class="nis" src="../nis.png" alt="Nazarbayev Intellectual School"><span class="x" aria-hidden="true">×</span><img class="sc" src="../sc.png" alt="Student Council">
+        </div>
+        <div class="kicker" data-i="vb"></div>
+        <h2 data-i="fTitle"></h2>
+        <p class="lead" data-i="fLead"></p>
+
+        <div class="greet"><p data-i="greet1"></p><p data-i="greet2"></p></div>
+
+        <!-- Положение: replace the div with <a class="doc" href="polozhenie.pdf" target="_blank" rel="noopener"> once the file arrives -->
+        <div class="doc" id="docSlot" aria-disabled="true">
+          <svg viewBox="0 0 34 42" aria-hidden="true"><path d="M1.5 1.5h21l10 10v29h-31z" fill="none" stroke="#b8c4d6" stroke-width="1.4"/><path d="M22.5 1.5v10h10" fill="none" stroke="#b8c4d6" stroke-width="1.4"/><path d="M8 20h18M8 25h18M8 30h12" stroke="#eef4fc" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="t"><strong data-i="docT"></strong><span data-i="docS"></span></span>
+          <span class="soon" data-i="docSoon"></span>
+        </div>
+
+        <div class="warn" role="note"><span data-i="warn1"></span><strong data-i="warn2"></strong></div>
+
+        <form id="regForm" novalidate>
+          <div class="field" id="fFor"><span class="lbl" data-i="forK"></span>
+            <div class="seg" role="radiogroup">
+              <label class="on" for="forSt"><input type="radio" name="for" id="forSt" value="st" checked><span data-i="forSt"></span></label>
+              <label for="forGu"><input type="radio" name="for" id="forGu" value="gu"><span data-i="forGu"></span></label>
+            </div>
+            <div class="hint" data-i="forHint" data-ig="forHintG"></div>
+          </div>
+          <div class="field" id="fParent">
+            <label class="agree" for="inParent"><input id="inParent" type="checkbox"><span data-i="parent" data-ig="parentG"></span></label>
+            <div class="err" hidden></div>
+          </div>
+          <div class="row2">
+            <div class="field" id="fSur"><label for="inSur" data-i="surname" data-ig="surnameG"></label><input id="inSur" type="text" autocomplete="family-name" placeholder="Мырзабай"><div class="err" hidden></div></div>
+            <div class="field" id="fName"><label for="inName" data-i="name" data-ig="nameG"></label><input id="inName" type="text" autocomplete="given-name" placeholder="Еңлік"><div class="err" hidden></div></div>
+          </div>
+          <div class="hint" style="margin-top:-10px" data-i="nameHint"></div>
+          <div class="row2" id="rowGP">
+            <div class="field" id="fGrade"><label for="inGrade" data-i="grade" data-ig="gradeG"></label><input id="inGrade" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="11A"><div class="err" hidden></div></div>
+            <div class="field" id="fPhone"><label for="inPhone" data-i="phone" data-ig="phoneG"></label><input id="inPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 776 720 1101"><div class="err" hidden></div></div>
+          </div>
+          <div id="mailWrap" style="display:grid;gap:6px">
+            <div class="field" id="fMail"><label for="inMail" data-i="email" data-ig="emailG"></label><input id="inMail" type="email" autocomplete="email" inputmode="email" placeholder="…@nisa.edu.kz"><div class="err" hidden></div></div>
+            <div class="hint" data-i="emailHint" data-ig="emailHintG"></div>
+          </div>
+          <fieldset class="inviter" id="invBox" hidden><legend data-i="invT"></legend>
+            <div class="row2" id="rowInv">
+              <div class="field" id="fInv"><label for="inInv" data-i="inviter"></label><input id="inInv" type="text" autocomplete="off" placeholder="Сейткали Даниял"><div class="err" hidden></div></div>
+            </div>
+          </fieldset>
+
+          <div class="pay">
+            <div class="pay-h" data-i="payT"></div>
+            <div class="pay-sec ref" data-i="payRef"></div>
+            <div class="pay-sec pay-row">
+              <div><div class="num">+7 707 944 7314</div><div class="who">Жания С.</div></div>
+              <button type="button" class="copy" data-copy="+77079447314" data-i="copy"></button>
+            </div>
+            <div class="pay-sec">
+              <div class="pay-row"><span class="k" data-i="priceK"></span><span class="price" id="priceNow"></span></div>
+              <ol class="tiers" id="tiers"></ol>
+              <div class="hint" data-i="tierHint"></div>
+            </div>
+            <div class="pay-sec">
+              <span class="k" data-i="cmK"></span>
+              <div class="cm"><code id="cmText"></code><button type="button" class="copy" id="copyCm" data-i="copy"></button></div>
+              <div class="hint" data-i="cmHint"></div>
+            </div>
+            <div class="pay-sec">
+              <ul class="rules"><li data-i="r1"></li><li data-i="r2"></li><li data-i="r3"></li><li data-i="r4"></li></ul>
+            </div>
+            <div class="pay-sec">
+              <details><summary data-i="qrT"></summary><ul class="rules"><li data-i="q1"></li><li data-i="q2"></li><li data-i="q3"></li><li data-i="q5"></li><li data-i="q4"></li></ul></details>
+            </div>
+            <div class="norefund" data-i="noRefund"></div>
+          </div>
+
+          <div class="field" id="fFile"><span class="lbl" data-i="receipt"></span>
+            <label class="drop" for="inFile"><input id="inFile" type="file" accept="image/*,application/pdf"><span class="ic" aria-hidden="true">↑</span>
+              <span class="t"><strong id="fileName"></strong><span data-i="fileTypes"></span></span></label>
+            <div class="err" hidden></div>
+          </div>
+          <div class="field" id="fAgree">
+            <label class="agree" for="inAgree"><input id="inAgree" type="checkbox"><span data-i="agree"></span></label>
+            <div class="err" hidden></div>
+          </div>
+          <div class="formerr" id="formErr" role="alert" hidden></div>
+          <div id="sendBox" hidden><div class="progress"><i id="bar"></i></div><p class="fine" id="sendText" style="margin-top:8px"></p></div>
+          <button class="btn btn-gold" id="submitBtn" type="submit" data-i="submit"></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= II. DONE ================= -->
+  <section class="view stage" data-v="done" hidden>
+    <div class="screen">
+      <div class="card">
+        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#b8c4d6" stroke-width="1.2"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#b8c4d6" stroke-width=".6" stroke-dasharray="1 3"/>
+          <path d="M33 51 l11 11 23-25" fill="none" stroke="#eef4fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="kicker" data-i="dKicker"></div>
+        <h2 data-i="dTitle"></h2>
+        <p class="lead" data-i="dLead"></p>
+        <dl class="summary">
+          <div><dt data-i="dGuest"></dt><dd data-i="vFull"></dd></div>
+          <div><dt data-i="dMail"></dt><dd data-i="vMail"></dd></div>
+          <div><dt data-i="dPhone"></dt><dd data-i="vPhone"></dd></div>
+          <div><dt data-i="dReceipt"></dt><dd data-i="vFile"></dd></div>
+          <div><dt data-i="dAmount"></dt><dd data-i="vAmount"></dd></div>
+        </dl>
+        <div class="next"><p data-i="dNext"></p><p data-i="dSpam"></p></div>
+        <div class="ctas">
+          <button class="btn btn-gold" type="button" id="anotherBtn" data-i="dAnother"></button>
+          <a class="btn btn-line" href="../" data-i="dHome"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="../config.js"></script>
+<script>
+  'use strict';
+  // BallPass · Diamond Ball — registration form. Talks to the Apps Script web app in ../config.js.
+  const API = window.BALLPASS_API || '';
+  const SCHOOL_DOMAIN = /^[^@\s]+@nisa\.edu\.kz$/i;
+  const MAX_BYTES = 8 * 1024 * 1024;
+  const TIMEOUT_MS = window.BALLPASS_TIMEOUT_MS || 90000;   // a stalled mobile connection must not hang the form
+
+  /** fetch that gives up after `ms` (AbortController), so a stalled request becomes a retry. */
+  async function fetchT(url, opts, ms) {
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : 0;
+    try { return await fetch(url, Object.assign({}, opts, ctrl ? { signal: ctrl.signal } : {})); }
+    finally { clearTimeout(timer); }
+  }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const T = {
+    ru: {
+      closedT: 'Регистрация <em>скоро</em> откроется', closedP: 'Следите за новостями Самоуправления. Как только регистрация откроется, форма появится здесь.',
+      loadErr: 'Не удалось загрузить форму. Проверьте интернет и попробуйте ещё раз.', retry: 'Обновить', dAmount: 'Сумма',
+      eBig: 'Файл больше 8 МБ. Сделайте скриншот квитанции и прикрепите его.', eNet: 'Нет связи с сервером. Проверьте интернет и нажмите «Отправить заявку» ещё раз: вторая заявка не создастся.',
+      eServer: 'Что-то пошло не так на нашей стороне. Попробуйте ещё раз через минуту.', eClosed: 'Регистрация закрыта.',
+      vb: 'Diamond Ball · 8 января 2027', fTitle: 'Регистрация на <em>бал</em>',
+      fLead: 'Одна форма на одного гостя. Билет придёт на школьную почту после проверки оплаты.',
+      warn1: 'Перед оплатой, пожалуйста, убедитесь, что вы внимательно ознакомились с условиями оплаты!', warn2: 'Средства не подлежат возврату!',
+      greet1: 'Дорогие учащиеся 10–11–12 классов! Мы с радостью объявляем об открытии регистрации на Diamond Ball в «Салтанат Сарайы», который пройдёт <b>8 января 2027 года</b>!',
+      greet2: 'Перед заполнением формы мы просим вас и ваших родителей ознакомиться с Положением о проведении Diamond Ball, чтобы быть в курсе всех условий.',
+      docT: 'Положение о проведении Diamond Ball', docS: 'PDF · прочитайте вместе с родителями', docSoon: 'скоро',
+      parent: '<b>Подтверждаю:</b> мой родитель или опекун одобряет моё посещение Diamond Ball.', ePar: 'Без согласия опекуна регистрация невозможна.',
+      phone: 'Личный телефон', ePhone: 'Впишите номер мобильного, например +7 776 720 1101.', dPhone: 'Телефон',
+      payRef: 'Перед оплатой внимательно прочитайте раздел <b>«Финансы и билеты на Diamond Ball»</b> в Положении.',
+      q5: 'Если один билет покажут несколько раз, всем участникам обмана закроют вход на бал.',
+      forK: 'Билет для', forSt: 'Ученика NIS', forGu: 'Гостя не из NIS',
+      forHint: 'Регистрируете себя или другого ученика NIS? Впишите данные того, кто пойдёт на бал.',
+      forHintG: 'Гостя регистрирует ученик NIS, который его приглашает. Билет придёт на школьную почту приглашающего.',
+      parentG: '<b>Подтверждаю:</b> родитель или опекун гостя одобряет его участие в Diamond Ball.',
+      surnameG: 'Фамилия гостя', nameG: 'Имя гостя', phoneG: 'Телефон гостя', gradeG: 'Класс приглашающего', emailG: 'Почта приглашающего',
+      emailHintG: 'Сюда придёт билет гостя.', invT: 'Кто приглашает', inviter: 'Фамилия и имя приглашающего', eInv: 'Впишите, кто приглашает гостя.', guestOf: 'гость · {x}',
+      tierNow: 'сейчас', tierFrom: 'с {d}', tierTbd: 'дата позже',
+      tierHint: 'Чем ближе бал, тем дороже билет. Переводите сумму, которая действует в день оплаты.',
+      surname: 'Фамилия', name: 'Имя', nameHint: 'Как в документах, например: Мырзабай Еңлік. Так имя будет написано в приглашении.',
+      grade: 'Класс', eGrade: 'Впишите класс с буквой, например 11B (10–12, буквы A–G).', email: 'Школьная почта', emailHint: 'Одну почту можно указать для нескольких гостей, например если платите за пару.',
+      payT: 'Реквизиты для оплаты', copy: 'Копировать', copied: 'Скопировано',
+      priceK: 'Вход на бал для 10–12 классов',
+      cmK: 'Комментарий к переводу', cmHint: 'В комментарии обязательно укажите ФИО и класс с буквой того, на чьё имя берётся билет. Платите за другого человека? Пишите его данные и в форме, и в комментарии.', cmEmpty: 'Фамилия Имя 11B',
+      r1: 'Платите за <b>нескольких человек</b> с одного счёта? Сделайте <b>отдельный перевод за каждого</b>: 2 человека = 2 перевода, а не общая сумма одним переводом.',
+      r2: 'После нажатия «Показать квитанцию» сохраните квитанцию скриншотом или PDF.',
+      r3: 'Обязательно прикрепите квитанцию в эту форму, иначе вы не будете допущены к балу.',
+      r4: 'Все переводы и квитанции будут проверены. Подделав квитанцию, вы автоматически нарушаете правила внутреннего распорядка школы.',
+      qrT: 'Как работает QR-билет',
+      q1: 'После подтверждения оплаты вам будет отправлен персональный QR-код.',
+      q2: 'Билет одноразовый: после прохода через пункт контроля повторный вход по нему невозможен.',
+      q3: 'Не передавайте свой QR-код другим лицам и не публикуйте его.',
+      q4: 'Если QR-код не открывается, просто назовите полные имя и фамилию на входе.',
+      noRefund: 'Средства не подлежат возврату!',
+      receipt: 'Квитанция об оплате', fileTypes: 'Скриншот (JPG, PNG) или PDF, до 8 МБ', pickFile: 'Нажмите, чтобы выбрать файл',
+      agree: 'Я и мои родители ознакомились с Положением и условиями оплаты. Я понимаю, что средства не подлежат возврату.',
+      submit: 'Отправить заявку', sending: 'Отправляем заявку… Не закрывайте страницу.',
+      eSur: 'Впишите фамилию.', eName: 'Впишите имя.', eMail: 'Нужна школьная почта @nisa.edu.kz.', eFile: 'Прикрепите квитанцию.', eAgree: 'Подтвердите, что прочитали Положение и условия оплаты.',
+      dKicker: 'Заявка {id}', dTitle: 'Заявка <em>принята</em>',
+      dLead: 'Самоуправление проверит квитанцию в течение 1–2 дней.',
+      dGuest: 'Гость', dMail: 'Почта', dReceipt: 'Квитанция',
+      dNext: 'Когда оплату подтвердят, персональный QR-код придёт на {email}.', dSpam: 'Если письма нет, проверьте папку «Спам».',
+      dAnother: 'Зарегистрировать ещё гостя', dHome: 'На сайт бала',
+      toLine: 'кому: {email}', bannerSub: '8 января 2027 · Салтанат Сарайы',
+      tSubj: 'Ваше приглашение на Diamond Ball', tHello: 'Здравствуйте, {name}!',
+      tBody: 'Оплата подтверждена. Ниже ваше именное приглашение. На входе покажите QR-код с экрана телефона.',
+      ltEye: 'Приглашение', lt1: 'Школьное Самоуправление имеет честь пригласить', lt2: 'на Diamond Ball', ltWhen: '8 · I · 2027 · Салтанат Сарайы',
+      kDate: 'Дата', vDate: '8 января 2027', kVenue: 'Место', vVenue: 'Салтанат Сарайы',
+      tSave: 'Сохраните картинку заранее: в зале может быть слабый интернет.',
+      sign: 'Школьное Самоуправление · NIS Astana',
+      rSubj: 'Оплата не подтверждена: подайте заявку ещё раз', rTitle: 'Оплата не подтверждена',
+      rHello: 'Здравствуйте, {name}! Мы не смогли подтвердить оплату по вашей заявке.',
+      rReasonK: 'Причина', rReason: 'На квитанции не видно суммы и комментария с ФИО и классом.',
+      rAgain: 'Подайте заявку ещё раз и прикрепите правильную квитанцию.',
+      rBtn: 'Подать заявку заново', rAsk: 'Если считаете, что это ошибка, напишите Самоуправлению.'
+    },
+    kk: {
+      closedT: 'Тіркеу <em>жақында</em> ашылады', closedP: 'Өзін-өзі басқару жаңалықтарын қадағалаңыз. Тіркеу ашылғанда форма осында пайда болады.',
+      loadErr: 'Форманы жүктеу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.', retry: 'Жаңарту', dAmount: 'Сомасы',
+      eBig: 'Файл 8 МБ-тан үлкен. Квитанцияның скриншотын жасап, соны тіркеңіз.', eNet: 'Сервермен байланыс жоқ. Интернетті тексеріп, «Өтінімді жіберу» батырмасын қайта басыңыз: өтінім қайталанбайды.',
+      eServer: 'Біз жақта қате шықты. Бір минуттан кейін қайталап көріңіз.', eClosed: 'Тіркеу жабық.',
+      vb: 'Diamond Ball · 2027 жылғы 8 қаңтар', fTitle: 'Балға <em>тіркелу</em>',
+      fLead: 'Бір форма бір қонаққа. Төлем тексерілгеннен кейін билет мектеп поштасына келеді.',
+      warn1: 'Төлем жасамас бұрын, төлем шарттарымен толық танысқаныңызды өтінеміз!', warn2: 'Қаражат қайтарылмайды!',
+      greet1: 'Құрметті 10-11-12 сынып оқушылары! Біз <b>2027 жылғы 8 қаңтарда</b> «Салтанат Сарайы»-нда өтетін Diamond Ball-ға тіркелудің ашылғанын қуана хабарлаймыз!',
+      greet2: 'Тіркелу формасын толтырмас бұрын, біз сізден және сіздің ата-анаңыздан барлық шарттардан хабардар болу үшін Ережемен танысуды сұраймыз.',
+      docT: 'Diamond Ball-ды өткізу Ережесі', docS: 'PDF · ата-анаңызбен бірге оқыңыз', docSoon: 'жақында',
+      parent: '<b>Растаймын:</b> ата-анам (қамқоршым) Diamond Ball-ға баруыма рұқсат береді.', ePar: 'Қамқоршының рұқсатынсыз тіркелу мүмкін емес.',
+      phone: 'Жеке ұялы телефон', ePhone: 'Ұялы телефон нөмірін жазыңыз, мысалы +7 776 720 1101.', dPhone: 'Телефон',
+      payRef: 'Төлем жасамас бұрын, Ереженің <b>«Қаржы & Diamond Ball-ға билеттер»</b> бөлімімен мұқият танысыңыз.',
+      q5: 'Бір билетті бірнеше рет көрсету жағдайы анықталса, алаяқтыққа қатысқан барлық оқушыларға балға келуге тыйым салынады.',
+      forK: 'Билет кімге', forSt: 'NIS оқушысына', forGu: 'NIS-тен емес қонаққа',
+      forHint: 'Өзіңізді немесе басқа NIS оқушысын тіркейсіз бе? Балға баратын адамның деректерін жазыңыз.',
+      forHintG: 'Қонақты оны шақырған NIS оқушысы тіркейді. Билет шақырушының мектеп поштасына келеді.',
+      parentG: '<b>Растаймын:</b> қонақтың ата-анасы (қамқоршысы) оның Diamond Ball-ға баруына рұқсат береді.',
+      surnameG: 'Қонақтың тегі', nameG: 'Қонақтың аты', phoneG: 'Қонақтың телефоны', gradeG: 'Шақырушының сыныбы', emailG: 'Шақырушының поштасы',
+      emailHintG: 'Қонақтың билеті осы поштаға келеді.', invT: 'Кім шақырады', inviter: 'Шақырушының тегі мен аты', eInv: 'Қонақты кім шақыратынын жазыңыз.', guestOf: 'қонақ · {x}',
+      tierNow: 'қазір', tierFrom: '{d} бастап', tierTbd: 'күні кейін',
+      tierHint: 'Бал жақындаған сайын билет қымбаттайды. Төлем күні қолданыстағы соманы аударыңыз.',
+      surname: 'Тегі', name: 'Аты', nameHint: 'Құжаттағыдай жазыңыз, мысалы: Мырзабай Еңлік. Шақыруда дәл солай жазылады.',
+      grade: 'Сынып', eGrade: 'Сыныбыңызды әрпімен жазыңыз, мысалы 11B (10–12, A–G әріптері).', email: 'Мектеп поштасы', emailHint: 'Бір поштаны бірнеше қонаққа көрсетуге болады, мысалы, жұбыңыз үшін төлесеңіз.',
+      payT: 'Төлем үшін деректемелер', copy: 'Көшіру', copied: 'Көшірілді',
+      priceK: '10–12 сыныптар үшін балға кіру құны',
+      cmK: 'Аударымға түсініктеме', cmHint: 'Түсініктемеде билет кімнің атына алынса, соның аты-жөнін және сыныбын әрпімен міндетті түрде көрсетіңіз. Басқа адам үшін төлесеңіз, формада да, түсініктемеде де соның деректерін жазыңыз.', cmEmpty: 'Тегі Аты 11B',
+      r1: '<b>Бірнеше адамға</b> бір шоттан төлесеңіз, <b>әр адамға жеке-жеке</b> төлем жасаңыз: 2 адамға 2 төлем, екі адамға бірден жалпы сома аударуға болмайды.',
+      r2: '«Квитанцияны көрсету» батырмасын басқаннан кейін квитанцияны скриншот немесе PDF түрінде сақтаңыз.',
+      r3: 'Квитанцияны осы формаға міндетті түрде тіркеңіз, әйтпесе балға кіре алмайсыз.',
+      r4: 'Барлық төлемдер мен квитанциялар тексеріледі. Квитанцияны қолдан жасаған жағдайда, мектептің ішкі тәртіп ережелерін бұзған болып саналасыз.',
+      qrT: 'QR-билет қалай жұмыс істейді',
+      q1: 'Төлем тексерілістен өткеннен кейін сізге жеке QR-код жіберіледі.',
+      q2: 'Билет бір рет қана қолдануға жарамды: кіру нүктесінен өткеннен кейін оны қайта кіру үшін пайдалану мүмкін емес.',
+      q3: 'QR-кодты басқаларға жібермеңіз және жарияламаңыз.',
+      q4: 'Егер QR-код ашылмаса, кіреберісте аты-жөніңізді айтсаңыз болғаны.',
+      noRefund: 'Қаражат қайтарылмайды!',
+      receipt: 'Төлем квитанциясы', fileTypes: 'Скриншот (JPG, PNG) немесе PDF, 8 МБ-қа дейін', pickFile: 'Файлды таңдау үшін басыңыз',
+      agree: 'Мен және ата-анам Ережемен және төлем шарттарымен таныстық. Қаражат қайтарылмайтынын түсінемін.',
+      submit: 'Өтінімді жіберу', sending: 'Өтінім жіберілуде… Бетті жаппаңыз.',
+      eSur: 'Тегіңізді жазыңыз.', eName: 'Атыңызды жазыңыз.', eMail: '@nisa.edu.kz мектеп поштасы қажет.', eFile: 'Квитанцияны тіркеңіз.', eAgree: 'Ережені және төлем шарттарын оқығаныңызды растаңыз.',
+      dKicker: 'Өтінім {id}', dTitle: 'Өтінім <em>қабылданды</em>',
+      dLead: 'Өзін-өзі басқару квитанцияны 1–2 күн ішінде тексереді.',
+      dGuest: 'Қонақ', dMail: 'Пошта', dReceipt: 'Квитанция',
+      dNext: 'Төлем расталғанда жеке QR-код {email} поштасына келеді.', dSpam: 'Хат келмесе, «Спам» бумасын тексеріңіз.',
+      dAnother: 'Тағы бір қонақты тіркеу', dHome: 'Бал сайтына',
+      toLine: 'кімге: {email}', bannerSub: '2027 жылғы 8 қаңтар · Салтанат Сарайы',
+      tSubj: 'Diamond Ball-ға шақыруыңыз', tHello: 'Сәлеметсіз бе, {name}!',
+      tBody: 'Төлем расталды. Төменде сіздің атыңызға жазылған шақыру. Кіреберісте QR-кодты телефон экранынан көрсетіңіз.',
+      ltEye: 'Шақыру', lt1: 'Құрметті', lt2: 'Сізді Diamond Ball-ға шақырамыз', ltWhen: '8 · I · 2027 · Салтанат Сарайы',
+      kDate: 'Күні', vDate: '2027 жылғы 8 қаңтар', kVenue: 'Орны', vVenue: 'Салтанат Сарайы',
+      tSave: 'Суретті алдын ала сақтап қойыңыз: залда интернет әлсіз болуы мүмкін.',
+      sign: 'Өзін-өзі басқару · NIS Astana',
+      rSubj: 'Төлем расталмады: өтінімді қайта жіберіңіз', rTitle: 'Төлем расталмады',
+      rHello: 'Сәлеметсіз бе, {name}! Өтініміңіз бойынша төлемді растай алмадық.',
+      rReasonK: 'Себебі', rReason: 'Квитанцияда сома мен аты-жөні, сыныбы жазылған түсініктеме көрінбейді.',
+      rAgain: 'Өтінімді қайта жіберіп, дұрыс квитанцияны тіркеңіз.',
+      rBtn: 'Қайта өтінім беру', rAsk: 'Қате деп ойласаңыз, Өзін-өзі басқаруға жазыңыз.'
+    },
+    en: {
+      closedT: 'Registration opens <em>soon</em>', closedP: 'Follow the Student Council for news. The form will appear here as soon as registration opens.',
+      loadErr: 'Couldn’t load the form. Check your connection and try again.', retry: 'Reload', dAmount: 'Amount',
+      eBig: 'The file is over 8 MB. Take a screenshot of the receipt and attach that instead.', eNet: 'Can’t reach the server. Check your connection and press “Submit application” again: it won’t create a duplicate.',
+      eServer: 'Something went wrong on our side. Please try again in a minute.', eClosed: 'Registration is closed.',
+      vb: 'Diamond Ball · 8 January 2027', fTitle: 'Register for the <em>ball</em>',
+      fLead: 'One form per guest. Your ticket arrives at your school email once payment is checked.',
+      warn1: 'Before paying, please make sure you have read the payment terms carefully!', warn2: 'Payments are non-refundable!',
+      greet1: 'Dear students of grades 10–12! We are delighted to announce that registration is open for the Diamond Ball at Saltanat Saraiy on <b>8 January 2027</b>!',
+      greet2: 'Before filling in the form, please read the Diamond Ball Regulations together with your parents so you know all the conditions.',
+      docT: 'Diamond Ball Regulations', docS: 'PDF · read it with your parents', docSoon: 'soon',
+      parent: '<b>I confirm</b> that my parent or guardian approves my attendance at the Diamond Ball.', ePar: 'You can’t register without your guardian’s approval.',
+      phone: 'Personal mobile', ePhone: 'Enter your mobile number, e.g. +7 776 720 1101.', dPhone: 'Phone',
+      payRef: 'Before paying, carefully read the <b>“Finance & Diamond Ball tickets”</b> section of the Regulations.',
+      q5: 'If one ticket is shown more than once, everyone involved will be banned from the ball.',
+      forK: 'Ticket for', forSt: 'NIS student', forGu: 'Guest from outside NIS',
+      forHint: 'Registering yourself or another NIS student? Enter the details of the person going to the ball.',
+      forHintG: 'A NIS student registers the guest they invite. The ticket goes to the inviting student’s school email.',
+      parentG: '<b>I confirm</b> that the guest’s parent or guardian approves their attendance at the Diamond Ball.',
+      surnameG: 'Guest’s surname', nameG: 'Guest’s name', phoneG: 'Guest’s mobile', gradeG: 'Inviting student’s grade', emailG: 'Inviting student’s email',
+      emailHintG: 'The guest’s ticket will be sent here.', invT: 'Who is inviting', inviter: 'Inviting student’s full name', eInv: 'Enter who is inviting the guest.', guestOf: 'guest · {x}',
+      tierNow: 'now', tierFrom: 'from {d}', tierTbd: 'date TBA',
+      tierHint: 'Tickets get more expensive closer to the ball. Transfer the price that applies on the day you pay.',
+      surname: 'Surname', name: 'Name', nameHint: 'As in your documents, e.g. Myrzabai Enlik. This is how it appears on the invitation.',
+      grade: 'Grade', eGrade: 'Enter your grade with its letter, e.g. 11B (10–12, letters A–G).', email: 'School email', emailHint: 'You can use one email for several guests, for example if you pay for your partner.',
+      payT: 'Payment details', copy: 'Copy', copied: 'Copied',
+      priceK: 'Ball entry for grades 10–12',
+      cmK: 'Transfer comment', cmHint: 'The comment must have the full name and grade (with letter) of the person the ticket is for. Paying for someone else? Put their details in both the form and the comment.', cmEmpty: 'Surname Name 11B',
+      r1: 'Paying for <b>several people</b> from one account? Make a <b>separate transfer for each person</b>: 2 people = 2 transfers, not one combined amount.',
+      r2: 'After tapping “Показать квитанцию” (Show receipt), save the receipt as a screenshot or PDF.',
+      r3: 'You must attach the receipt to this form, or you will not be admitted to the ball.',
+      r4: 'Every transfer and receipt will be checked. Faking a receipt is a breach of the school’s internal rules.',
+      qrT: 'How the QR ticket works',
+      q1: 'Once your payment is confirmed, you will receive a personal QR code.',
+      q2: 'The ticket works once: after you pass the entrance check, it can’t be used to enter again.',
+      q3: 'Don’t share your QR code with anyone or post it.',
+      q4: 'If the QR code won’t open, just give your full name at the entrance.',
+      noRefund: 'Payments are non-refundable!',
+      receipt: 'Payment receipt', fileTypes: 'Screenshot (JPG, PNG) or PDF, up to 8 MB', pickFile: 'Tap to choose a file',
+      agree: 'My parents and I have read the Regulations and payment terms. I understand payments are non-refundable.',
+      submit: 'Submit application', sending: 'Sending your application… Please keep this page open.',
+      eSur: 'Enter your surname.', eName: 'Enter your name.', eMail: 'Use your @nisa.edu.kz school email.', eFile: 'Attach your receipt.', eAgree: 'Confirm that you have read the Regulations and payment terms.',
+      dKicker: 'Application {id}', dTitle: 'Application <em>received</em>',
+      dLead: 'The Student Council will check your receipt within 1–2 days.',
+      dGuest: 'Guest', dMail: 'Email', dReceipt: 'Receipt',
+      dNext: 'Once payment is confirmed, your personal QR code will arrive at {email}.', dSpam: 'If nothing arrives, check your spam folder.',
+      dAnother: 'Register another guest', dHome: 'Back to the ball site',
+      toLine: 'to: {email}', bannerSub: '8 January 2027 · Saltanat Saraiy',
+      tSubj: 'Your invitation to the Diamond Ball', tHello: 'Hello, {name},',
+      tBody: 'Your payment is confirmed. Below is your personal invitation. Show the QR code from your phone screen at the entrance.',
+      ltEye: 'Invitation', lt1: 'The Student Council requests the pleasure of the company of', lt2: 'at the Diamond Ball', ltWhen: '8 · I · 2027 · Saltanat Saraiy',
+      kDate: 'Date', vDate: '8 January 2027', kVenue: 'Venue', vVenue: 'Saltanat Saraiy',
+      tSave: 'Save the image in advance: the venue may have weak internet.',
+      sign: 'Student Council · NIS Astana',
+      rSubj: 'Payment not confirmed: please apply again', rTitle: 'Payment not confirmed',
+      rHello: 'Hello, {name}. We couldn’t confirm the payment on your application.',
+      rReasonK: 'Reason', rReason: 'The receipt doesn’t show the amount and the comment with your name and grade.',
+      rAgain: 'Please apply again and attach the correct receipt.',
+      rBtn: 'Apply again', rAsk: 'If you think this is a mistake, message the Student Council.'
+    }
+  };
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const browser = (navigator.language || '').slice(0, 2);
+  let lang = store.get('vb_site_lang') || (browser === 'kk' ? 'kk' : browser === 'en' ? 'en' : 'ru');
+  if (!T[lang]) lang = 'ru';
+
+  const $ = id => document.getElementById(id);
+  const inSur = $('inSur'), inName = $('inName'), inGrade = $('inGrade'), inPhone = $('inPhone'), inMail = $('inMail'),
+        inFile = $('inFile'), inAgree = $('inAgree'), inParent = $('inParent'), inInv = $('inInv');
+
+  let cfg = null;            // {open, polozhenieUrl, tiers, current}
+  let guestMode = false;
+  let file = null;           // the chosen File
+  let done = null;           // last successful submission, for the "done" view
+  let submissionId = newId();
+
+  function newId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+  }
+
+  // ---------- views ----------
+  function show(name) {
+    document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.v !== name; });
+    scrollTo(0, 0);
+  }
+
+  // ---------- language ----------
+  function fill(str) {
+    const map = done ? { email: '<b>' + esc(done.email) + '</b>', id: esc(done.id), name: esc(done.name) } : {};
+    return str.replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
+  }
+  function values() {
+    if (!done) return {};
+    return {
+      vFull: esc(done.full), vMail: esc(done.email), vPhone: esc(done.phone), vFile: esc(done.file), vAmount: esc(fmtAmt(done.amount))
+    };
+  }
+  function paint() {
+    const t = T[lang], v = values();
+    document.querySelectorAll('[data-i]').forEach(el => {
+      const k = (guestMode && el.dataset.ig) || el.dataset.i;
+      if (k in v) el.innerHTML = v[k];
+      else if (k in t) el.innerHTML = fill(t[k]);
+    });
+    document.querySelectorAll('.copy').forEach(b => b.classList.remove('done'));
+    document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+    document.documentElement.lang = lang;
+    paintFile(); paintComment(); paintTiers();
+    document.querySelectorAll('.field .err:not([hidden])').forEach(e => { if (e.dataset.k) e.textContent = t[e.dataset.k]; });
+    const fe = $('formErr'); if (!fe.hidden && fe.dataset.k) fe.textContent = t[fe.dataset.k];
+  }
+  document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; store.set('vb_site_lang', lang); paint(); }));
+
+  // ---------- config from the Sheet ----------
+  async function loadConfig() {
+    show('loading');
+    try {
+      if (!API) throw new Error('API address is not set in config.js');
+      const res = await fetchT(API + '?action=config', { redirect: 'follow' }, Math.min(TIMEOUT_MS, 20000));
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.code || 'config');
+      cfg = data;
+      paintDoc();
+      paint();
+      show(cfg.open ? 'form' : 'closed');
+    } catch (e) {
+      console.error(e);
+      show('error');
+    }
+  }
+  $('retryBtn').addEventListener('click', loadConfig);
+
+  // Положение: the slot becomes a link once «Настройки» has the URL.
+  function paintDoc() {
+    const slot = $('docSlot');
+    if (!cfg || !cfg.polozhenieUrl || !/^https:\/\//.test(cfg.polozhenieUrl)) return;
+    const a = document.createElement('a');
+    a.className = 'doc'; a.id = 'docSlot'; a.href = cfg.polozhenieUrl; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = slot.innerHTML;
+    const soon = a.querySelector('.soon'); if (soon) soon.remove();
+    slot.replaceWith(a);
+  }
+
+  // ---------- price tiers ----------
+  const fmtAmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+  const fmtD = iso => iso.slice(8, 10) + '.' + iso.slice(5, 7);
+  function paintTiers() {
+    if (!cfg || !cfg.tiers || !cfg.tiers.length) return;
+    const t = T[lang], c = cfg.current;
+    $('priceNow').textContent = fmtAmt(cfg.tiers[c].amount);
+    $('tiers').innerHTML = cfg.tiers.map((x, i) => '<li class="' + (i === c ? 'on' : i < c ? 'past' : '') + '"><b>' + esc(x.name) + '</b><span class="a">' + fmtAmt(x.amount) +
+      '</span><span class="w">' + esc(i === c ? t.tierNow : x.from ? t.tierFrom.replace('{d}', fmtD(x.from)) : t.tierTbd) + '</span></li>').join('');
+  }
+
+  // ---------- normalisation (the server re-checks everything) ----------
+  function normPhone(v) {
+    let d = String(v).replace(/\D/g, '');
+    if (d.length === 11 && (d[0] === '8' || d[0] === '7')) d = d.slice(1);
+    return /^7[04567]\d{8}$/.test(d) ? '+7 ' + d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6, 8) + ' ' + d.slice(8) : '';
+  }
+  const CYR = { 'А': 'A', 'Б': 'B', 'В': 'B', 'С': 'C', 'Д': 'D', 'Е': 'E', 'Ф': 'F', 'Г': 'G' };
+  function normGrade(v) {
+    const m = String(v).toUpperCase().replace(/[АБВСДЕФГ]/g, ch => CYR[ch]).replace(/[\s\-–.\/"'«»]/g, '').match(/^(10|11|12)([A-G])$/);
+    return m ? m[1] + m[2] : '';
+  }
+
+  // ---------- field errors ----------
+  function setErr(fieldId, key) {
+    const f = $(fieldId), e = f.querySelector('.err');
+    f.classList.toggle('bad', !!key); e.hidden = !key; e.dataset.k = key || ''; if (key) e.textContent = T[lang][key];
+    const box = f.querySelector('.agree'); if (box) box.classList.toggle('bad', !!key);
+  }
+  function setFormErr(key) {
+    const fe = $('formErr');
+    fe.hidden = !key; fe.dataset.k = key || ''; fe.textContent = key ? T[lang][key] : '';
+  }
+
+  inPhone.addEventListener('input', () => { if (normPhone(inPhone.value)) setErr('fPhone', null); });
+  inPhone.addEventListener('blur', () => { const p = normPhone(inPhone.value); if (p) inPhone.value = p; setErr('fPhone', inPhone.value.trim() && !p ? 'ePhone' : null); });
+  inGrade.addEventListener('input', () => { if (normGrade(inGrade.value)) setErr('fGrade', null); paintComment(); });
+  inGrade.addEventListener('blur', () => { const g = normGrade(inGrade.value); if (g) inGrade.value = g; setErr('fGrade', inGrade.value.trim() && !g ? 'eGrade' : null); });
+  inMail.addEventListener('input', () => { if (SCHOOL_DOMAIN.test(inMail.value.trim())) setErr('fMail', null); });
+  inMail.addEventListener('blur', () => { const v = inMail.value.trim(); setErr('fMail', v && !SCHOOL_DOMAIN.test(v) ? 'eMail' : null); });
+  inSur.addEventListener('input', () => setErr('fSur', null));
+  inName.addEventListener('input', () => setErr('fName', null));
+  inInv.addEventListener('input', () => setErr('fInv', null));
+  inParent.addEventListener('change', () => { if (inParent.checked) setErr('fParent', null); });
+  inAgree.addEventListener('change', () => { if (inAgree.checked) setErr('fAgree', null); });
+
+  // ---------- who the ticket is for ----------
+  function setMode(g) {
+    guestMode = g;
+    const rowGP = $('rowGP'), fGrade = $('fGrade'), fPhone = $('fPhone'), mailWrap = $('mailWrap'), invBox = $('invBox');
+    if (g) { $('rowInv').appendChild(fGrade); invBox.appendChild(mailWrap); rowGP.classList.add('one'); }
+    else { rowGP.insertBefore(fGrade, fPhone); rowGP.after(mailWrap); rowGP.classList.remove('one'); setErr('fInv', null); }
+    invBox.hidden = !g;
+    document.querySelectorAll('.seg label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+    paint();
+  }
+  document.querySelectorAll('input[name=for]').forEach(r => r.addEventListener('change', () => setMode(r.value === 'gu')));
+
+  // ---------- transfer comment ----------
+  function commentText() {
+    const s = inSur.value.trim(), n = inName.value.trim();
+    const g = normGrade(inGrade.value) || inGrade.value.trim();
+    return (s || n || g) ? [s, n, guestMode ? 'гость' : '', g].filter(Boolean).join(' ') : '';
+  }
+  function paintComment() { $('cmText').textContent = commentText() || T[lang].cmEmpty; }
+  [inSur, inName].forEach(el => el.addEventListener('input', paintComment));
+
+  async function copyText(btn, text) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const r = document.createRange(), target = btn.id === 'copyCm' ? $('cmText') : btn.previousElementSibling;
+      if (target) { r.selectNodeContents(target); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    }
+    if (ok) { btn.textContent = T[lang].copied; btn.classList.add('done'); setTimeout(() => { btn.textContent = T[lang].copy; btn.classList.remove('done'); }, 1600); }
+  }
+  document.querySelector('[data-copy]').addEventListener('click', e => copyText(e.currentTarget, e.currentTarget.dataset.copy));
+  $('copyCm').addEventListener('click', e => copyText(e.currentTarget, commentText() || T[lang].cmEmpty));
+
+  // ---------- receipt ----------
+  const kb = n => Math.max(1, Math.round(n / 1024)) + ' KB';
+  function paintFile() { $('fileName').textContent = file ? file.name + ' · ' + kb(file.size) : T[lang].pickFile; }
+  inFile.addEventListener('change', () => {
+    file = (inFile.files && inFile.files[0]) || null;
+    if (file) setErr('fFile', file.size > 25 * 1024 * 1024 ? 'eBig' : null);
+    paintFile();
+  });
+
+  /** Photos are shrunk to ≤ 1600 px JPEG (a 5 MB photo becomes ~300 KB). PDFs and undecodable files go as they are. */
+  async function prepareReceipt(f) {
+    if (/^image\//.test(f.type) && f.type !== 'image/gif') {
+      try {
+        const bmp = await loadImage(f);
+        const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+        const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(bmp, 0, 0, w, h);
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.8));
+        if (blob && blob.size < f.size) return { blob, mime: 'image/jpeg', name: f.name.replace(/\.[^.]+$/, '') + '.jpg' };
+      } catch (e) { /* e.g. HEIC on Chrome: send the original */ }
+    }
+    return { blob: f, mime: f.type || guessMime(f.name), name: f.name };
+  }
+  function guessMime(name) {
+    const ext = (name.split('.').pop() || '').toLowerCase();
+    return { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', webp: 'image/webp' }[ext] || '';
+  }
+  function loadImage(f) {
+    if (window.createImageBitmap) return createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => viaImg(f));
+    return viaImg(f);
+  }
+  function viaImg(f) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(f), img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+      img.src = url;
+    });
+  }
+  function toBase64(blob) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(',')[1] || '');
+      r.onerror = () => rej(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+
+  // ---------- submit ----------
+  const FIELD = { surname: ['fSur', 'eSur'], name: ['fName', 'eName'], klass: ['fGrade', 'eGrade'], phone: ['fPhone', 'ePhone'], email: ['fMail', 'eMail'],
+                  inviter: ['fInv', 'eInv'], receipt: ['fFile', 'eFile'], agree: ['fAgree', 'eAgree'], parentOk: ['fParent', 'ePar'] };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /** POST with up to 3 retries on network errors and "busy". The same submissionId makes retries safe. */
+  async function post(body) {
+    const delays = [1000, 3000, 6000];
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const res = await fetchT(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' }, TIMEOUT_MS);
+        const data = await res.json();
+        if (data.code !== 'busy' || attempt >= delays.length) return data;
+      } catch (e) {
+        if (attempt >= delays.length) return { ok: false, code: 'network' };
+      }
+      await sleep(delays[attempt]);
+    }
+  }
+
+  $('regForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    setFormErr(null);
+    const sur = inSur.value.trim(), nm = inName.value.trim(), mail = inMail.value.trim(), phone = normPhone(inPhone.value), grade = normGrade(inGrade.value), inv = inInv.value.trim();
+    setErr('fParent', inParent.checked ? null : 'ePar');
+    setErr('fSur', sur ? null : 'eSur');
+    setErr('fName', nm ? null : 'eName');
+    setErr('fGrade', grade ? null : 'eGrade'); if (grade) inGrade.value = grade;
+    setErr('fPhone', phone ? null : 'ePhone'); if (phone) inPhone.value = phone;
+    setErr('fMail', SCHOOL_DOMAIN.test(mail) ? null : 'eMail');
+    setErr('fInv', !guestMode || inv ? null : 'eInv');
+    setErr('fFile', file ? (file.size > 25 * 1024 * 1024 ? 'eBig' : null) : 'eFile');
+    setErr('fAgree', inAgree.checked ? null : 'eAgree');
+    const firstBad = document.querySelector('.field.bad');
+    if (firstBad) { firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' }); const i = firstBad.querySelector('input'); if (i && i.type !== 'file') i.focus({ preventScroll: true }); return; }
+
+    const btn = $('submitBtn'), box = $('sendBox'), bar = $('bar');
+    btn.disabled = true; box.hidden = false; $('sendText').textContent = T[lang].sending;
+    bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+    try {
+      const r = await prepareReceipt(file);
+      if (r.blob.size > MAX_BYTES) { setErr('fFile', 'eBig'); $('fFile').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      const data = await post({
+        action: 'register', submissionId, type: guestMode ? 'guest' : 'student',
+        surname: sur, name: nm, klass: grade, phone, email: mail, inviter: guestMode ? inv : '',
+        parentOk: inParent.checked, agree: inAgree.checked,
+        receipt: { name: r.name, mime: r.mime, data: await toBase64(r.blob) },
+      });
+      if (data.ok) {
+        done = { id: data.id, amount: data.amount, email: mail, phone, file: file.name, name: guestMode ? inv : nm,
+                 full: sur + ' ' + nm + ', ' + (guestMode ? T[lang].guestOf.replace('{x}', inv + ', ' + grade) : grade) };
+        submissionId = newId();
+        bar.style.width = '100%';
+        paint();
+        show('done');
+        return;
+      }
+      if (data.code === 'invalid' && FIELD[data.field]) {
+        const [fid, key] = FIELD[data.field];
+        setErr(fid, key);
+        $(fid).scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } else if (data.code === 'closed') {
+        cfg.open = false; show('closed');
+      } else {
+        setFormErr(data.code === 'network' ? 'eNet' : 'eServer');
+      }
+    } catch (err) {
+      console.error(err);
+      setFormErr('eServer');
+    } finally {
+      btn.disabled = false; box.hidden = true; bar.classList.remove('run'); bar.style.width = '';
+    }
+  });
+
+  $('anotherBtn').addEventListener('click', () => {
+    inSur.value = ''; inName.value = ''; inInv.value = ''; inFile.value = ''; file = null;
+    inAgree.checked = false; inParent.checked = false; done = null;
+    paint(); show('form');
+    setTimeout(() => inSur.focus(), 50);
+  });
+
+  paint();
+  loadConfig();
+</script>
