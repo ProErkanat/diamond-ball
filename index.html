@@ -1,7 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Vienna Ball 2027</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+  /* Diamond Ball: warm photos and gold logos rendered as silver/ice */
+  .bg, .bgstack .bg { filter: grayscale(1) contrast(1.08) brightness(.88); }
+  .badges img { filter: grayscale(1) brightness(1.65) contrast(.92); }
+</style></head><body>
+<title>Diamond Ball 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vienna Ball · 8 January 2027 · Student Council">
+<meta name="description" content="Diamond Ball · 8 January 2027 · Saltanat Saraiy · Student Council">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&display=swap">
 <style>
@@ -10,11 +14,11 @@
   :root {
     --ink: #0b0a0d;          /* night */
     --panel: #141218;        /* lacquered wood */
-    --ivory: #f2ecdf;        /* invitation paper */
-    --muted: #a69f93;        /* aged ivory */
-    --gold: #c6a15b;         /* champagne gold */
-    --gold-hi: #e4c88c;
-    --rule: rgba(198, 161, 91, .28);
+    --ivory: #eef2f7;        /* ice white */
+    --muted: #9aa4b2;        /* frost */
+    --gold: #b8c4d6;         /* diamond silver */
+    --gold-hi: #eef4fc;
+    --rule: rgba(184, 196, 214, .28);
     --display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
     --caps: "Cinzel", "Trajan Pro", Georgia, serif;
     --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -35,7 +39,7 @@
   .bgstack .bg:first-child { opacity: .55; }      /* visible before the script runs */
   .bgstack::after { content: ""; position: absolute; inset: 0;
     background:
-      radial-gradient(80% 55% at 50% 0%, rgba(198, 161, 91, .10), transparent 70%),
+      radial-gradient(80% 55% at 50% 0%, rgba(184, 196, 214, .10), transparent 70%),
       linear-gradient(180deg, rgba(11, 10, 13, .50) 0%, rgba(11, 10, 13, .62) 60%, rgba(11, 10, 13, .72) 100%); }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
   a { color: inherit; }
@@ -62,8 +66,8 @@
          border-radius: 999px; padding: 14px 26px; font: 600 14px var(--body); letter-spacing: .1em; text-transform: uppercase;
          transition: transform .1s ease-out, background .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease); }
   .btn:active { transform: scale(.97); }
-  .btn-gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a1307; box-shadow: 0 8px 30px -10px rgba(198, 161, 91, .6); }
-  .btn-gold:hover { box-shadow: 0 10px 36px -8px rgba(228, 200, 140, .75); }
+  .btn-gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #0c0f14; box-shadow: 0 8px 30px -10px rgba(184, 196, 214, .6); }
+  .btn-gold:hover { box-shadow: 0 10px 36px -8px rgba(238, 244, 252, .75); }
   .btn-line { border: 1px solid var(--rule); color: var(--ivory); }
   .btn-line:hover { border-color: var(--gold); color: var(--gold-hi); }
   nav .btn { padding: 9px 16px; font-size: 12px; }
@@ -76,7 +80,7 @@
     background: linear-gradient(180deg, rgba(20, 18, 24, .58), rgba(11, 10, 13, .42));
     backdrop-filter: blur(8px) saturate(120%); -webkit-backdrop-filter: blur(8px) saturate(120%);
   }
-  .card::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(198, 161, 91, .14); border-radius: 2px; pointer-events: none; }
+  .card::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(184, 196, 214, .14); border-radius: 2px; pointer-events: none; }
   .badges { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 22px); margin: 0 auto 28px; }
   .badges img { display: block; width: auto; max-width: 100%; }
   .badges .nis { height: clamp(34px, 6vw, 44px); }
@@ -89,7 +93,7 @@
   .eyebrow { font: 500 12px var(--caps); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
   h1 { margin: 14px 0 6px; font: 500 clamp(64px, 15vw, 148px)/.9 var(--display); letter-spacing: -.02em; text-wrap: balance; }
   h1 em { font-style: italic; font-weight: 500; display: block;
-          background: linear-gradient(100deg, var(--gold) 0%, var(--gold-hi) 35%, #fff6df 50%, var(--gold-hi) 65%, var(--gold) 100%);
+          background: linear-gradient(100deg, var(--gold) 0%, var(--gold-hi) 35%, #ffffff 50%, var(--gold-hi) 65%, var(--gold) 100%);
           background-size: 250% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
           animation: sheen 2.8s var(--ease) .3s 1 both; }
   @keyframes sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
@@ -112,7 +116,7 @@
   .content { min-width: 0; }
   h2 { margin: 0 0 18px; font: 500 clamp(34px, 5.5vw, 52px)/1.05 var(--display); letter-spacing: -.01em; text-wrap: balance; }
   h2 em { color: var(--gold-hi); }
-  p { margin: 0 0 14px; max-width: 62ch; color: #ddd6c8; }
+  p { margin: 0 0 14px; max-width: 62ch; color: #d6dde6; }
   .note { font-size: 14px; color: var(--muted); }
   .ph { color: var(--gold); border-bottom: 1px dashed var(--gold); }   /* placeholder still to fill in */
 
@@ -123,7 +127,7 @@
   .fact strong { font: 500 22px/1.25 var(--display); color: var(--ivory); }
 
   .programme { list-style: none; margin: 8px 0 0; padding: 0; }
-  .programme li { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(198, 161, 91, .14); }
+  .programme li { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(184, 196, 214, .14); }
   .programme time { font: 500 24px var(--display); color: var(--gold-hi); font-variant-numeric: tabular-nums lining-nums; }
   .programme span { font: 500 22px/1.3 var(--display); }
 
@@ -139,10 +143,10 @@
                       border: 1px solid var(--gold); border-radius: 50%; }
   .steps h3 { margin: 6px 0 4px; font: 600 22px/1.25 var(--display); }
   .steps p { margin: 0; font-size: 15px; color: var(--muted); }
-  .partner { margin-top: 30px; padding: 18px 22px; border-left: 2px solid var(--gold); background: rgba(198, 161, 91, .07); }
+  .partner { margin-top: 30px; padding: 18px 22px; border-left: 2px solid var(--gold); background: rgba(184, 196, 214, .07); }
   .partner p { margin: 0; color: var(--ivory); }
 
-  details { border-bottom: 1px solid rgba(198, 161, 91, .14); }
+  details { border-bottom: 1px solid rgba(184, 196, 214, .14); }
   summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 0; position: relative; font: 500 22px/1.3 var(--display); }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font: 400 28px var(--display); color: var(--gold); transition: transform .35s var(--ease); }
@@ -184,7 +188,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="mono" href="#top">V · B</a>
+    <a class="mono" href="#top">D · B</a>
     <div class="navr">
       <div class="langs" role="group" aria-label="Language">
         <button type="button" data-l="kk">KZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button>
@@ -203,14 +207,14 @@
         <img class="sc" src="sc.png" alt="Student Council">
       </div>
       <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="47" fill="none" stroke="#c6a15b" stroke-width="1"/>
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#c6a15b" stroke-width=".6" stroke-dasharray="1 3"/>
-        <text x="50" y="58" text-anchor="middle" font-size="30" font-style="italic" fill="#e4c88c">VB</text>
-        <text x="50" y="77" text-anchor="middle" font-size="7" letter-spacing="2" fill="#a69f93">MMXXVII</text>
-        <path d="M50 14 l2 5 5 .5 -4 3 1.2 5 -4.2-2.7 -4.2 2.7 1.2-5 -4-3 5-.5z" fill="#c6a15b"/>
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#b8c4d6" stroke-width="1"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#b8c4d6" stroke-width=".6" stroke-dasharray="1 3"/>
+        <text x="50" y="58" text-anchor="middle" font-size="30" font-style="italic" fill="#eef4fc">DB</text>
+        <text x="50" y="77" text-anchor="middle" font-size="7" letter-spacing="2" fill="#9aa4b2">MMXXVII</text>
+        <path d="M44 13 h12 l4 5 -10 11 -10 -11z M40 18 h20 M47 13 l-3 5 6 11 6 -11 -3 -5" fill="none" stroke="#eef4fc" stroke-width=".9" stroke-linejoin="round"/>
       </svg>
       <div class="eyebrow" data-i="presents"></div>
-      <h1><em>Vienna</em><span>Ball</span></h1>
+      <h1><em>Diamond</em><span>Ball</span></h1>
       <div class="divider" aria-hidden="true">✦</div>
       <div class="when" data-i="dateLong"></div>
       <div class="where" data-i="venueTba"></div>
@@ -319,26 +323,25 @@
     ru: 'Назарбаев Интеллектуальной школы города Астаны',
     en: 'Nazarbayev Intellectual School in Astana'
   };
-  const PRICE = '[—]';                                  // e.g. '15 000'
   // =========================
 
   const ph = s => '<span class="ph">' + s + '</span>';
   const I = {
     kk: {
       register: 'Тіркелу', registerNow: 'Тіркелу', howTicket: 'Билетті қалай алуға болады',
-      presents: 'Өзін-өзі басқару ұсынады', dateLong: '2027 жылғы 8 қаңтар', venueTba: 'Өтетін орны кейінірек хабарланады',
+      presents: 'Өзін-өзі басқару ұсынады', dateLong: '2027 жылғы 8 қаңтар', venueTba: '«Салтанат Сарайы»',
       days: 'Күн', hours: 'Сағат', minutes: 'Минут', seconds: 'Секунд',
-      lEvening: 'Кеш туралы', eveningTitle: 'Бір кеш <em>Вена</em> сарайларында',
-      eveningP1: 'Вена балы Австрия астанасының сарайларында туған дәстүр: салтанатты полонез, үлкен вальс және кешкі киімдер. Бір кешке біз осы дәстүрді өз мектебімізге әкелеміз.',
+      lEvening: 'Кеш туралы', eveningTitle: 'Жарқыраған <em>бір кеш</em>',
+      eveningP1: 'Diamond Ball — жылдың басты балы: салтанатты полонез, үлкен вальс, кешкі киімдер және хрусталь жарқылы. Бәрі гауһардай жарқырайтын бір кеш.',
       eveningP2: 'Кешті Өзін-өзі басқару ұйымдастырады. Ол оқушылар мен мұғалімдерге арналған.',
-      fDate: 'Күні', fDateV: '8 қаңтар 2027', fVenue: 'Орны', fVenueV: 'Қонақүй немесе мейрамхана', fDress: 'Дресс-код', fGuests: 'Қонақтар', fGuestsV: 'Оқушылар мен мұғалімдер',
+      fDate: 'Күні', fDateV: '8 қаңтар 2027', fVenue: 'Орны', fVenueV: 'Салтанат Сарайы', fDress: 'Дресс-код', fGuests: 'Қонақтар', fGuestsV: 'Оқушылар мен мұғалімдер',
       lProgramme: 'Бағдарлама', programmeTitle: 'Кештің барысы', programmeNote: 'Алдын ала бағдарлама. Уақыты өзгеруі мүмкін.',
       p1: 'Қонақтарды қарсы алу', p2: 'Ашылу полонезі', p3: 'Үлкен вальс', p4: 'Кешкі ас', p5: 'Концерттік нөмірлер', p6: 'Би кеші', p7: 'Кештің жабылуы',
       gentlemen: 'Ер адамдарға', gentlemenP: 'Смокинг немесе қою түсті классикалық костюм, ақ көйлек, көбелек галстук немесе галстук, жылтыр аяқ киім.',
       ladies: 'Ханымдарға', ladiesP: 'Ұзын немесе миди кешкі көйлек, сәнді аяқ киім. Қолғап пен әшекейлер құпталады.',
       lTickets: 'Билеттер', ticketsTitle: 'Би залына дейін <em>төрт қадам</em>',
       s1: 'Тіркеу формасын толтырыңыз', s1p: 'Әр қонаққа бір форма.',
-      s2: 'Төлем түбіртегін тіркеңіз', s2p: 'Бағасы: бір қонаққа ' + ph(PRICE) + ' ₸.',
+      s2: 'Төлем түбіртегін тіркеңіз', s2p: 'Бағасы: бір қонаққа 10 000 ₸-ден бастап. Бал жақындаған сайын қымбаттайды.',
       s3: 'Мақұлдауды күтіңіз', s3p: 'Өзін-өзі басқару әр өтінішті тексереді. Мақұлданғаннан кейін жеке QR-билетіңіз поштаңызға келеді.',
       s4: 'Кіреберісте QR-кодты көрсетіңіз', s4p: 'Телефон экранынан. Әр код бір рет қана жарамды.',
       partner: 'Жұбыңызбен келесіз бе? Екеуіңіз үшін төлесеңіз де, форманы әр адамға бөлек толтырыңыз. Әр қонақ өз билетін алады.',
@@ -347,24 +350,24 @@
       q2: 'Билет хатын жоғалттым.', a2: 'Өзін-өзі басқаруға жазыңыз, біз сол билетті қайта жібереміз.',
       q3: 'Билетті басқа адамға беруге бола ма?', a3: 'Билет жеке және бір рет қана жарамды.',
       q5: 'Телефонымның заряды таусылса ше?', a5: 'Алаңдамаңыз. Кіреберісте аты-жөніңізді айтыңыз, біз сізді қонақтар тізімінен табамыз.',
-      q4: 'Өтетін орны қашан белгілі болады?', a4: 'Расталған бойда осы бетте және мектеп арналарында хабарлаймыз.',
+      q4: 'Бал қайда өтеді?', a4: '«Салтанат Сарайы»-нда, 2027 жылғы 8 қаңтарда.',
       footer: 'Ұйымдастырушы: ' + SCHOOL.kk + ' Өзін-өзі басқаруы'
     },
     ru: {
       register: 'Регистрация', registerNow: 'Зарегистрироваться', howTicket: 'Как получить билет',
-      presents: 'Школьное Самоуправление представляет', dateLong: '8 января 2027', venueTba: 'Место будет объявлено позже',
+      presents: 'Школьное Самоуправление представляет', dateLong: '8 января 2027', venueTba: '«Салтанат Сарайы»',
       days: 'Дней', hours: 'Часов', minutes: 'Минут', seconds: 'Секунд',
-      lEvening: 'О вечере', eveningTitle: 'Один вечер в залах <em>Вены</em>',
-      eveningP1: 'Венский бал — традиция, рождённая во дворцах австрийской столицы: торжественный полонез, большой вальс и вечерние наряды. На один вечер мы переносим эту традицию в нашу школу.',
+      lEvening: 'О вечере', eveningTitle: 'Вечер, который <em>сияет</em>',
+      eveningP1: 'Diamond Ball — главный бал года: торжественный полонез, большой вальс, вечерние наряды и блеск хрусталя. Один вечер, когда всё сияет, как бриллиант.',
       eveningP2: 'Вечер организует Школьное Самоуправление для учеников и учителей.',
-      fDate: 'Дата', fDateV: '8 января 2027', fVenue: 'Место', fVenueV: 'Отель или ресторан', fDress: 'Дресс-код', fGuests: 'Гости', fGuestsV: 'Ученики и учителя',
+      fDate: 'Дата', fDateV: '8 января 2027', fVenue: 'Место', fVenueV: 'Салтанат Сарайы', fDress: 'Дресс-код', fGuests: 'Гости', fGuestsV: 'Ученики и учителя',
       lProgramme: 'Программа', programmeTitle: 'Как пройдёт вечер', programmeNote: 'Предварительная программа. Время может измениться.',
       p1: 'Сбор гостей', p2: 'Открывающий полонез', p3: 'Большой вальс', p4: 'Ужин', p5: 'Выступления', p6: 'Танцевальная программа', p7: 'Закрытие бала',
       gentlemen: 'Джентльменам', gentlemenP: 'Смокинг или тёмный классический костюм, белая рубашка, бабочка или галстук, начищенная обувь.',
       ladies: 'Дамам', ladiesP: 'Вечернее платье в пол или миди, элегантная обувь. Перчатки и украшения приветствуются.',
       lTickets: 'Билеты', ticketsTitle: '<em>Четыре шага</em> до бального зала',
       s1: 'Заполните форму регистрации', s1p: 'Одна форма на одного гостя.',
-      s2: 'Прикрепите чек об оплате', s2p: 'Стоимость: ' + ph(PRICE) + ' ₸ за гостя.',
+      s2: 'Прикрепите чек об оплате', s2p: 'Стоимость: от 10 000 ₸ за гостя. Чем ближе бал, тем дороже.',
       s3: 'Дождитесь одобрения', s3p: 'Школьное Самоуправление проверяет каждую заявку. После одобрения личный QR-билет придёт на почту.',
       s4: 'Покажите QR-код на входе', s4p: 'С экрана телефона. Каждый код действует один раз.',
       partner: 'Идёте с парой? Заполните форму на каждого, даже если платите за обоих. Каждый гость получит свой билет.',
@@ -373,24 +376,24 @@
       q2: 'Я потерял письмо с билетом.', a2: 'Напишите в Школьное Самоуправление, и мы отправим тот же билет повторно.',
       q3: 'Можно ли передать билет другому?', a3: 'Билет именной и действует один раз.',
       q5: 'Что, если сядет телефон?', a5: 'Ничего страшного. Назовите имя и фамилию на входе, и мы найдём вас в списке гостей.',
-      q4: 'Когда объявят место?', a4: 'Как только оно будет подтверждено: на этой странице и в школьных каналах.',
+      q4: 'Где пройдёт бал?', a4: 'В «Салтанат Сарайы», 8 января 2027 года.',
       footer: 'Организатор: Школьное Самоуправление ' + SCHOOL.ru
     },
     en: {
       register: 'Register', registerNow: 'Register now', howTicket: 'How to get a ticket',
-      presents: 'The Student Council presents', dateLong: '8 January 2027', venueTba: 'Venue to be announced',
+      presents: 'The Student Council presents', dateLong: '8 January 2027', venueTba: 'Saltanat Saraiy',
       days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
-      lEvening: 'The evening', eveningTitle: 'One evening in the ballrooms of <em>Vienna</em>',
-      eveningP1: 'The Vienna Ball is a tradition born in the palaces of the Austrian capital: an opening polonaise, a grand waltz and evening dress. For one night, we bring that tradition to our school.',
+      lEvening: 'The evening', eveningTitle: 'An evening that <em>sparkles</em>',
+      eveningP1: 'Diamond Ball is the ball of the year: an opening polonaise, a grand waltz, evening dress and the sparkle of crystal. One night when everything shines like a diamond.',
       eveningP2: 'The evening is organised by the Student Council, for students and teachers.',
-      fDate: 'Date', fDateV: '8 January 2027', fVenue: 'Venue', fVenueV: 'Hotel or restaurant', fDress: 'Dress code', fGuests: 'Guests', fGuestsV: 'Students and teachers',
+      fDate: 'Date', fDateV: '8 January 2027', fVenue: 'Venue', fVenueV: 'Saltanat Saraiy', fDress: 'Dress code', fGuests: 'Guests', fGuestsV: 'Students and teachers',
       lProgramme: 'Programme', programmeTitle: 'How the night unfolds', programmeNote: 'Draft programme. Times may change.',
       p1: 'Arrival and welcome', p2: 'Opening polonaise', p3: 'Grand waltz', p4: 'Dinner', p5: 'Performances', p6: 'Ball dancing', p7: 'Closing of the ball',
       gentlemen: 'Gentlemen', gentlemenP: 'Tuxedo or a dark classic suit, white shirt, bow tie or tie, polished shoes.',
       ladies: 'Ladies', ladiesP: 'Floor-length or midi evening dress, elegant shoes. Gloves and jewellery are welcome.',
       lTickets: 'Tickets', ticketsTitle: '<em>Four steps</em> to the ballroom',
       s1: 'Fill in the registration form', s1p: 'One form per guest.',
-      s2: 'Attach your payment receipt', s2p: 'Price: ' + ph(PRICE) + ' ₸ per guest.',
+      s2: 'Attach your payment receipt', s2p: 'Price: from 10 000 ₸ per guest, rising closer to the ball.',
       s3: 'Wait for approval', s3p: 'The Student Council checks every form. Once approved, your personal QR ticket arrives by email.',
       s4: 'Show the QR at the entrance', s4p: 'From your phone screen. Each code works once.',
       partner: 'Coming with a partner? Fill in the form for each person, even if you pay for both. Every guest gets their own ticket.',
@@ -399,7 +402,7 @@
       q2: 'I lost the email with my ticket.', a2: 'Message the Student Council and we will resend the same ticket.',
       q3: 'Can I give my ticket to someone else?', a3: 'Each ticket is personal and works once.',
       q5: 'What if my phone dies?', a5: 'No problem. Tell us your full name at the entrance and we will find you on the guest list.',
-      q4: 'When will the venue be announced?', a4: 'As soon as it is confirmed, here and in the school channels.',
+      q4: 'Where is the ball held?', a4: 'At Saltanat Saraiy, on 8 January 2027.',
       footer: 'Organised by the Student Council of ' + SCHOOL.en
     }
   };
