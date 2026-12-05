@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0d">
 <title>Регистрация · Diamond Ball 2027</title>
 <meta name="description" content="Регистрация на Diamond Ball 2027 · NIS Astana">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -206,10 +212,13 @@
   @media (prefers-reduced-motion: reduce) { .spinner, .progress i.run { animation: none; } }
 
   /* Diamond Ball: warm photos and gold logos rendered as silver/ice */
-  .bg, .bgstack .bg { filter: grayscale(1) contrast(1.08) brightness(.88); }
+  .bgstack .bg { background-color: #8794a8; background-blend-mode: luminosity; }
+  .bg { background-color: #8794a8; background-blend-mode: normal, luminosity; }   /* silver tint, painted with the background (no filter layer) */
   .badges img { filter: grayscale(1) brightness(1.65) contrast(.92); }
 </style>
 
+</head>
+<body>
 <div class="bg" aria-hidden="true"></div>
 
 <header class="top">
@@ -880,3 +889,5 @@
   paint();
   loadConfig();
 </script>
+</body>
+</html>
