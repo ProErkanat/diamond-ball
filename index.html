@@ -109,6 +109,15 @@
   .cd b { display: block; font: 500 clamp(40px, 8vw, 60px)/1 var(--display); font-variant-numeric: tabular-nums lining-nums; color: var(--gold-hi); }
   .cd span { font: 500 11px var(--caps); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
   .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  /* live sales line from the Sheet: current tier, price, tickets left */
+  .live { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin: -10px auto 26px; padding: 8px 16px;
+          border: 1px solid rgba(184, 196, 214, .35); border-radius: 999px; background: rgba(12, 15, 20, .45); font-size: 14px; color: var(--muted); }
+  .live[hidden] { display: none; }
+  .live b { color: var(--gold-hi); font-weight: 600; letter-spacing: .04em; }
+  .live .n { color: var(--gold-hi); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-hi); box-shadow: 0 0 0 0 rgba(238, 244, 252, .6); animation: livePulse 2s infinite; }
+  @keyframes livePulse { 70% { box-shadow: 0 0 0 8px rgba(238, 244, 252, 0); } 100% { box-shadow: 0 0 0 0 rgba(238, 244, 252, 0); } }
+  @media (prefers-reduced-motion: reduce) { .live .dot { animation: none; } }
 
   /* ---------- editorial sections ---------- */
   section.block { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; padding-block: clamp(44px, 7vw, 76px); border-top: 1px solid var(--rule); }
@@ -225,6 +234,7 @@
         <div class="cd"><b id="cdM">00</b><span data-i="minutes"></span></div>
         <div class="cd"><b id="cdS">00</b><span data-i="seconds"></span></div>
       </div>
+      <div class="live" id="live" role="status" hidden></div>
       <div class="ctas">
         <a class="btn btn-gold js-register" href="#tickets" data-i="registerNow"></a>
         <a class="btn btn-line" href="#tickets" data-i="howTicket"></a>
@@ -306,6 +316,7 @@
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script>
   // ===== Fill these in =====
   const FORM_URL = 'register/';                         // BallPass registration form (same site)
@@ -320,6 +331,7 @@
   const ph = s => '<span class="ph">' + s + '</span>';
   const I = {
     kk: {
+      liveLeft: 'қалды: {n} / {m}', liveSold: 'Билеттер сатылып кетті',
       register: 'Тіркелу', registerNow: 'Тіркелу', howTicket: 'Билетті қалай алуға болады',
       presents: 'Өзін-өзі басқару ұсынады', dateLong: '2027 жылғы 8 қаңтар', venueTba: '«Салтанат Сарайы»',
       days: 'Күн', hours: 'Сағат', minutes: 'Минут', seconds: 'Секунд',
@@ -345,6 +357,7 @@
       footer: 'Ұйымдастырушы: ' + SCHOOL.kk + ' Өзін-өзі басқаруы'
     },
     ru: {
+      liveLeft: 'осталось {n} из {m}', liveSold: 'Билеты распроданы',
       register: 'Регистрация', registerNow: 'Зарегистрироваться', howTicket: 'Как получить билет',
       presents: 'Школьное Самоуправление представляет', dateLong: '8 января 2027', venueTba: '«Салтанат Сарайы»',
       days: 'Дней', hours: 'Часов', minutes: 'Минут', seconds: 'Секунд',
@@ -370,6 +383,7 @@
       footer: 'Организатор: Школьное Самоуправление ' + SCHOOL.ru
     },
     en: {
+      liveLeft: '{n} of {m} left', liveSold: 'Tickets are sold out',
       register: 'Register', registerNow: 'Register now', howTicket: 'How to get a ticket',
       presents: 'The Student Council presents', dateLong: '8 January 2027', venueTba: 'Saltanat Saraiy',
       days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
@@ -407,6 +421,7 @@
     document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = I[lang][el.dataset.i]; });
     document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
     document.documentElement.lang = lang;
+    paintLive();
   }
   document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; store.set('vb_site_lang', lang); applyLang(); }));
 
@@ -451,7 +466,37 @@
   addEventListener('resize', measure);
   addEventListener('load', measure);
 
+  // ---- Live sales line (same config the form reads; hidden until registration is open) ----
+  let sales = null;
+  const fmtAmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+  function paintLive() {
+    const box = document.getElementById('live');
+    if (!box) return;
+    box.hidden = !(sales && sales.open && sales.tiers && sales.tiers.length);
+    if (box.hidden) return;
+    box.textContent = '';
+    const add = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = text; box.appendChild(el); return el; };
+    add('span', 'dot', '');
+    if (sales.soldOut) { add('b', '', I[lang].liveSold); return; }
+    const t = sales.tiers[sales.current];
+    add('b', '', t.name);
+    add('span', '', fmtAmt(t.amount));
+    if (t.limit) add('span', 'n', I[lang].liveLeft.replace('{n}', t.left).replace('{m}', t.limit));
+  }
+  async function loadSales() {
+    const api = window.BALLPASS_API;
+    if (!api || document.hidden) return;
+    try {
+      const res = await fetch(api + '?action=config', { redirect: 'follow' });
+      const data = await res.json();
+      if (data && data.ok) { sales = data; paintLive(); }
+    } catch (e) { /* no line rather than a broken one */ }
+  }
+
   applyLang();
+  loadSales();
+  setInterval(loadSales, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadSales(); });
   tick();
   setInterval(tick, 1000);
   measure();

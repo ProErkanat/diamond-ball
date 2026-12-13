@@ -109,6 +109,9 @@
   .tiers li.on b, .tiers li.on .w { color: var(--gold-hi); }
   .tiers li.past { opacity: .45; }
   .tiers li.past .a { text-decoration: line-through; }
+  .tiers .left { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+  .tiers li.past .left { color: var(--muted); }
+  .tierchg { margin: 0 0 10px; padding: 9px 12px; border: 1px solid var(--gold); border-radius: 6px; background: rgba(184, 196, 214, .12); color: var(--gold-hi); font-size: 14px; }
   .pay .ref { font-size: 14px; color: var(--ivory); }
   .pay .ref b { color: var(--gold-hi); }
   .warn { position: relative; margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--bad); border-radius: 6px; background: var(--bad-bg);
@@ -246,6 +249,16 @@
     </div></div>
   </section>
 
+  <section class="view stage" data-v="soldout" hidden>
+    <div class="screen"><div class="card">
+      <div class="badges"><img class="nis" src="../nis.png" alt="Nazarbayev Intellectual School"><span class="x" aria-hidden="true">×</span><img class="sc" src="../sc.png" alt="Student Council"></div>
+      <div class="kicker" data-i="vb"></div>
+      <h2 data-i="soldT"></h2>
+      <p class="state" data-i="soldP"></p>
+      <div class="ctas"><a class="btn btn-line" href="../" data-i="dHome"></a></div>
+    </div></div>
+  </section>
+
   <section class="view stage" data-v="closed" hidden>
     <div class="screen"><div class="card">
       <div class="badges"><img class="nis" src="../nis.png" alt="Nazarbayev Intellectual School"><span class="x" aria-hidden="true">×</span><img class="sc" src="../sc.png" alt="Student Council"></div>
@@ -333,6 +346,7 @@
             <div class="pay-sec">
               <div class="pay-row"><span class="k" data-i="priceK"></span><span class="price" id="priceNow"></span></div>
               <ol class="tiers" id="tiers"></ol>
+              <div class="tierchg" id="tierChg" role="status" hidden></div>
               <div class="hint" data-i="tierHint"></div>
             </div>
             <div class="pay-sec">
@@ -385,7 +399,7 @@
           <div><dt data-i="dReceipt"></dt><dd data-i="vFile"></dd></div>
           <div><dt data-i="dAmount"></dt><dd data-i="vAmount"></dd></div>
         </dl>
-        <div class="next"><p data-i="dNext" data-ig="dNextG"></p><p data-i="dSpam"></p></div>
+        <div class="next"><p class="tierchg" id="dPriceNote" hidden></p><p data-i="dNext" data-ig="dNextG"></p><p data-i="dSpam"></p></div>
         <div class="ctas">
           <button class="btn btn-gold" type="button" id="anotherBtn" data-i="dAnother"></button>
           <a class="btn btn-line" href="../" data-i="dHome"></a>
@@ -440,7 +454,10 @@
       invT: 'Кто покупает', inviter: 'Ваши фамилия и имя', eInv: 'Впишите свои фамилию и имя.', buyerGrade: 'Ваш класс', eBuyerGrade: 'Впишите свой класс, например 11B.',
       phoneG: 'Ваш телефон', emailG: 'Ваша школьная почта', emailHintG: 'Сюда придут копия билета и ответ по оплате.',
       giftFrom: 'покупатель: {x}', dNextG: 'Когда оплату подтвердят, приглашение придёт на {email}, а копия — вам на школьную почту.',
-      tierNow: 'сейчас', tierFrom: 'с {d}', tierTbd: 'дата позже',
+      tierNow: 'сейчас', tierFrom: 'с {d}', tierTbd: 'дата позже', tierLeft: 'осталось {n} из {m}', tierSold: 'распродано',
+      tierChanged: '{x} закончился — цена теперь {a}.',
+      soldT: 'Билеты <em>распроданы</em>', soldP: 'Все билеты на Diamond Ball проданы. Следите за новостями Самоуправления.',
+      dPriceNote: 'Пока вы заполняли форму, {x} закончился. Ваша заявка — по тарифу {t}: {a}.',
       tierHint: 'Чем ближе бал, тем дороже билет. Переводите сумму, которая действует в день оплаты.',
       surname: 'Фамилия', name: 'Имя', nameHint: 'Как в документах, например: Мырзабай Еңлік. Так имя будет написано в приглашении.',
       grade: 'Класс', eGrade: 'Впишите класс с буквой, например 11B (10–12, буквы A–G).', email: 'Школьная почта', emailHint: 'Сюда придёт ваш билет. Платите за пару? Выберите «Для другого человека».',
@@ -504,7 +521,10 @@
       invT: 'Кім сатып алады', inviter: 'Сіздің тегіңіз бен атыңыз', eInv: 'Өз тегіңіз бен атыңызды жазыңыз.', buyerGrade: 'Сіздің сыныбыңыз', eBuyerGrade: 'Сыныбыңызды жазыңыз, мысалы 11B.',
       phoneG: 'Сіздің телефоныңыз', emailG: 'Сіздің мектеп поштаңыз', emailHintG: 'Билеттің көшірмесі мен төлем бойынша жауап осында келеді.',
       giftFrom: 'сатып алған: {x}', dNextG: 'Төлем расталғанда шақыру {email} поштасына, ал көшірмесі сіздің мектеп поштаңызға келеді.',
-      tierNow: 'қазір', tierFrom: '{d} бастап', tierTbd: 'күні кейін',
+      tierNow: 'қазір', tierFrom: '{d} бастап', tierTbd: 'күні кейін', tierLeft: 'қалды: {n} / {m}', tierSold: 'сатылып кетті',
+      tierChanged: '{x} аяқталды — баға енді {a}.',
+      soldT: 'Билеттер <em>сатылып кетті</em>', soldP: 'Diamond Ball-ға барлық билеттер сатылды. Өзін-өзі басқару жаңалықтарын қадағалаңыз.',
+      dPriceNote: 'Форманы толтырып жатқанда {x} аяқталды. Өтініміңіз {t} тарифі бойынша: {a}.',
       tierHint: 'Бал жақындаған сайын билет қымбаттайды. Төлем күні қолданыстағы соманы аударыңыз.',
       surname: 'Тегі', name: 'Аты', nameHint: 'Құжаттағыдай жазыңыз, мысалы: Мырзабай Еңлік. Шақыруда дәл солай жазылады.',
       grade: 'Сынып', eGrade: 'Сыныбыңызды әрпімен жазыңыз, мысалы 11B (10–12, A–G әріптері).', email: 'Мектеп поштасы', emailHint: 'Билетіңіз осы поштаға келеді. Жұбыңыз үшін төлейсіз бе? «Басқа адамға» таңдаңыз.',
@@ -568,7 +588,10 @@
       invT: 'Who is paying', inviter: 'Your full name', eInv: 'Enter your full name.', buyerGrade: 'Your grade', eBuyerGrade: 'Enter your grade, e.g. 11B.',
       phoneG: 'Your mobile', emailG: 'Your school email', emailHintG: 'A copy of the ticket and the payment answer come here.',
       giftFrom: 'paid by {x}', dNextG: 'Once payment is confirmed, the invitation goes to {email} and a copy to your school email.',
-      tierNow: 'now', tierFrom: 'from {d}', tierTbd: 'date TBA',
+      tierNow: 'now', tierFrom: 'from {d}', tierTbd: 'date TBA', tierLeft: '{n} of {m} left', tierSold: 'sold out',
+      tierChanged: '{x} has sold out — the price is now {a}.',
+      soldT: 'Tickets are <em>sold out</em>', soldP: 'Every ticket for the Diamond Ball is gone. Follow the Student Council for news.',
+      dPriceNote: 'While you were filling in the form, {x} sold out. Your application is at {t}: {a}.',
       tierHint: 'Tickets get more expensive closer to the ball. Transfer the price that applies on the day you pay.',
       surname: 'Surname', name: 'Name', nameHint: 'As in your documents, e.g. Myrzabai Enlik. This is how it appears on the invitation.',
       grade: 'Grade', eGrade: 'Enter your grade with its letter, e.g. 11B (10–12, letters A–G).', email: 'School email', emailHint: 'Your ticket comes here. Paying for your partner? Choose “For someone else”.',
@@ -623,7 +646,9 @@
         inToGuest = $('inToGuest'), inToMail = $('inToMail'), inBuyerGrade = $('inBuyerGrade');
   const ANY_EMAIL = /^[a-z0-9][a-z0-9._%+\-]*@[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)*\.[a-z]{2,}$/i;
 
-  let cfg = null;            // {open, polozhenieUrl, tiers, current}
+  let cfg = null;            // {open, polozhenieUrl, tiers:[{name, amount, from, limit, left, full}], current (-1 = sold out)}
+  let seenTier = '';         // the tier on screen when the receipt was attached: the price they most likely paid
+  let changedFrom = '';      // tier that sold out / ended while the form was open
   let guestMode = false;
   let file = null;           // the chosen File
   let done = null;           // last successful submission, for the "done" view
@@ -678,13 +703,32 @@
       cfg = data;
       paintDoc();
       paint();
-      show(cfg.open ? 'form' : 'closed');
+      show(!cfg.open ? 'closed' : cfg.soldOut ? 'soldout' : 'form');
     } catch (e) {
       console.error(e);
       show('error');
     }
   }
   $('retryBtn').addEventListener('click', loadConfig);
+
+  // Live counts: re-read the config every minute while the form is on screen (the server caches it for 60 s).
+  const curName = () => (cfg && cfg.current >= 0 && cfg.tiers[cfg.current] ? cfg.tiers[cfg.current].name : '');
+  async function refreshConfig() {
+    if (!cfg || !API || document.hidden || $('submitBtn').disabled || document.querySelector('[data-v="form"]').hidden) return;
+    try {
+      const res = await fetchT(API + '?action=config', { redirect: 'follow' }, 15000);
+      const data = await res.json();
+      if (!data.ok) return;
+      const before = curName();
+      cfg = data;
+      if (before && curName() !== before) changedFrom = before;
+      paintTiers();
+      if (!cfg.open) show('closed');
+      else if (cfg.soldOut && !seenTier) show('soldout');   // someone with a receipt may still be inside the grace window
+    } catch (e) { /* offline for a moment: keep the old numbers */ }
+  }
+  setInterval(refreshConfig, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshConfig(); });
 
   // Положение: the slot becomes a link once «Настройки» has the URL.
   function paintDoc() {
@@ -703,9 +747,21 @@
   function paintTiers() {
     if (!cfg || !cfg.tiers || !cfg.tiers.length) return;
     const t = T[lang], c = cfg.current;
-    $('priceNow').textContent = fmtAmt(cfg.tiers[c].amount);
-    $('tiers').innerHTML = cfg.tiers.map((x, i) => '<li class="' + (i === c ? 'on' : i < c ? 'past' : '') + '"><b>' + esc(x.name) + '</b><span class="a">' + fmtAmt(x.amount) +
-      '</span><span class="w">' + esc(i === c ? t.tierNow : x.from ? t.tierFrom.replace('{d}', fmtD(x.from)) : t.tierTbd) + '</span></li>').join('');
+    const shown = c >= 0 ? cfg.tiers[c] : cfg.tiers[cfg.tiers.length - 1];
+    $('priceNow').textContent = fmtAmt(shown.amount);
+    $('tiers').innerHTML = cfg.tiers.map((x, i) => {
+      const past = c < 0 || i < c || x.full;
+      const when = x.full ? t.tierSold : i === c ? t.tierNow : x.from ? t.tierFrom.replace('{d}', fmtD(x.from)) : t.tierTbd;
+      const left = x.limit && !x.full && !(i < c) ? '<span class="left">' + esc(t.tierLeft.replace('{n}', x.left).replace('{m}', x.limit)) + '</span>' : '';
+      return '<li class="' + (i === c ? 'on' : past ? 'past' : '') + '"><b>' + esc(x.name) + '</b><span class="a">' + fmtAmt(x.amount) +
+        '</span><span class="w">' + esc(when) + '</span>' + left + '</li>';
+    }).join('');
+    const chg = $('tierChg');
+    chg.hidden = !(changedFrom && c >= 0);
+    if (!chg.hidden) chg.textContent = t.tierChanged.replace('{x}', changedFrom).replace('{a}', fmtAmt(shown.amount));
+    const note = $('dPriceNote');
+    note.hidden = !(done && done.seen && done.tier && done.seen !== done.tier);
+    if (!note.hidden) note.textContent = t.dPriceNote.replace('{x}', done.seen).replace('{t}', done.tier).replace('{a}', fmtAmt(done.amount));
   }
 
   // ---------- normalisation (the server re-checks everything) ----------
@@ -796,7 +852,7 @@
   function paintFile() { $('fileName').textContent = file ? file.name + ' · ' + kb(file.size) : T[lang].pickFile; }
   inFile.addEventListener('change', () => {
     file = (inFile.files && inFile.files[0]) || null;
-    if (file) setErr('fFile', file.size > 25 * 1024 * 1024 ? 'eBig' : null);
+    if (file) { setErr('fFile', file.size > 25 * 1024 * 1024 ? 'eBig' : null); seenTier = curName() || seenTier; }
     paintFile();
   });
 
@@ -892,12 +948,12 @@
         action: 'register', submissionId, type: guestMode ? 'gift' : 'self',
         surname: sur, name: nm, klass: toGuest ? '' : grade, phone, email: mail,
         toGuest, toEmail: guestMode ? toMail : '', buyerName: guestMode ? inv : '', buyerKlass: guestMode ? buyerGrade : '',
-        parentOk: inParent.checked, agree: inAgree.checked,
+        parentOk: inParent.checked, agree: inAgree.checked, seenTier: seenTier || curName(),
         receipt: { name: r.name, mime: r.mime, data: await toBase64(r.blob) },
       });
       if (data.ok) {
         const holder = sur + ' ' + nm + ', ' + (toGuest ? T[lang].dGuest : grade);
-        done = { id: data.id, amount: data.amount, email: guestMode ? toMail : mail, phone, file: file.name, name: guestMode ? inv : nm,
+        done = { id: data.id, amount: data.amount, tier: data.tier, seen: seenTier || '', email: guestMode ? toMail : mail, phone, file: file.name, name: guestMode ? inv : nm,
                  full: guestMode ? holder + ' · ' + T[lang].giftFrom.replace('{x}', inv + ', ' + buyerGrade) : holder };
         submissionId = newId();
         bar.style.width = '100%';
@@ -911,6 +967,8 @@
         $(fid).scrollIntoView({ block: 'center', behavior: 'smooth' });
       } else if (data.code === 'closed') {
         cfg.open = false; show('closed');
+      } else if (data.code === 'soldout') {
+        cfg.soldOut = true; cfg.current = -1; paint(); show('soldout');
       } else {
         setFormErr(data.code === 'network' ? 'eNet' : 'eServer');
       }
@@ -925,8 +983,8 @@
   $('anotherBtn').addEventListener('click', () => {
     inSur.value = ''; inName.value = ''; inInv.value = ''; inFile.value = ''; file = null;
     inToMail.value = ''; inToGuest.checked = false; paintHolder();
-    inAgree.checked = false; inParent.checked = false; done = null;
-    paint(); show('form');
+    inAgree.checked = false; inParent.checked = false; done = null; seenTier = ''; changedFrom = '';
+    paint(); show(cfg && cfg.soldOut ? 'soldout' : 'form');
     setTimeout(() => inSur.focus(), 50);
   });
 
