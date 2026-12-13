@@ -97,6 +97,8 @@
   .inviter { margin: 0; padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 6px; display: grid; gap: 14px; min-width: 0; }
   .inviter legend { padding: 0 8px; font: 600 12px var(--caps); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
   .row2.one { grid-template-columns: 1fr; }
+  [hidden] { display: none !important; }
+  .subhead { margin: 4px 0 -4px; font: 600 12px var(--caps); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
   /* price ladder: Early Bird → Regular Bird → Last Chance */
   .tiers { list-style: none; margin: 12px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .tiers li { min-width: 0; padding: 10px 12px; border: 1px solid rgba(184, 196, 214, .2); border-radius: 6px; }
@@ -288,7 +290,7 @@
           <div class="field" id="fFor"><span class="lbl" data-i="forK"></span>
             <div class="seg" role="radiogroup">
               <label class="on" for="forSt"><input type="radio" name="for" id="forSt" value="st" checked><span data-i="forSt"></span></label>
-              <label for="forGu"><input type="radio" name="for" id="forGu" value="gu"><span data-i="forGu"></span></label>
+              <label for="forGu"><input type="radio" name="for" id="forGu" value="gift"><span data-i="forGu"></span></label>
             </div>
             <div class="hint" data-i="forHint" data-ig="forHintG"></div>
           </div>
@@ -296,22 +298,28 @@
             <label class="agree" for="inParent"><input id="inParent" type="checkbox"><span data-i="parent" data-ig="parentG"></span></label>
             <div class="err" hidden></div>
           </div>
+          <div class="subhead" id="toHead" data-i="toT" hidden></div>
           <div class="row2">
             <div class="field" id="fSur"><label for="inSur" data-i="surname" data-ig="surnameG"></label><input id="inSur" type="text" autocomplete="family-name" placeholder="Мырзабай"><div class="err" hidden></div></div>
             <div class="field" id="fName"><label for="inName" data-i="name" data-ig="nameG"></label><input id="inName" type="text" autocomplete="given-name" placeholder="Еңлік"><div class="err" hidden></div></div>
           </div>
-          <div class="hint" style="margin-top:-10px" data-i="nameHint"></div>
+          <div class="hint" style="margin-top:-10px" data-i="nameHint" data-ig="nameHintG"></div>
           <div class="row2" id="rowGP">
             <div class="field" id="fGrade"><label for="inGrade" data-i="grade" data-ig="gradeG"></label><input id="inGrade" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="11A"><div class="err" hidden></div></div>
             <div class="field" id="fPhone"><label for="inPhone" data-i="phone" data-ig="phoneG"></label><input id="inPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 776 720 1101"><div class="err" hidden></div></div>
           </div>
+          <div class="field" id="fToGuest" hidden>
+            <label class="agree" for="inToGuest"><input id="inToGuest" type="checkbox"><span data-i="toGuest"></span></label>
+          </div>
+          <div class="field" id="fToMail" hidden><label for="inToMail" data-i="toMail"></label><input id="inToMail" type="email" autocomplete="off" inputmode="email" placeholder="…@nisa.edu.kz / …@gmail.com"><div class="err" hidden></div><div class="hint" data-i="toMailHint"></div></div>
           <div id="mailWrap" style="display:grid;gap:6px">
             <div class="field" id="fMail"><label for="inMail" data-i="email" data-ig="emailG"></label><input id="inMail" type="email" autocomplete="email" inputmode="email" placeholder="…@nisa.edu.kz"><div class="err" hidden></div></div>
             <div class="hint" data-i="emailHint" data-ig="emailHintG"></div>
           </div>
           <fieldset class="inviter" id="invBox" hidden><legend data-i="invT"></legend>
             <div class="row2" id="rowInv">
-              <div class="field" id="fInv"><label for="inInv" data-i="inviter"></label><input id="inInv" type="text" autocomplete="off" placeholder="Сейткали Даниял"><div class="err" hidden></div></div>
+              <div class="field" id="fInv"><label for="inInv" data-i="inviter"></label><input id="inInv" type="text" autocomplete="name" placeholder="Сейткали Даниял"><div class="err" hidden></div></div>
+              <div class="field" id="fBuyerGrade"><label for="inBuyerGrade" data-i="buyerGrade"></label><input id="inBuyerGrade" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="11B"><div class="err" hidden></div></div>
             </div>
           </fieldset>
 
@@ -377,7 +385,7 @@
           <div><dt data-i="dReceipt"></dt><dd data-i="vFile"></dd></div>
           <div><dt data-i="dAmount"></dt><dd data-i="vAmount"></dd></div>
         </dl>
-        <div class="next"><p data-i="dNext"></p><p data-i="dSpam"></p></div>
+        <div class="next"><p data-i="dNext" data-ig="dNextG"></p><p data-i="dSpam"></p></div>
         <div class="ctas">
           <button class="btn btn-gold" type="button" id="anotherBtn" data-i="dAnother"></button>
           <a class="btn btn-line" href="../" data-i="dHome"></a>
@@ -413,7 +421,7 @@
       eBig: 'Файл больше 8 МБ. Сделайте скриншот квитанции и прикрепите его.', eNet: 'Нет связи с сервером. Проверьте интернет и нажмите «Отправить заявку» ещё раз: вторая заявка не создастся.',
       eServer: 'Что-то пошло не так на нашей стороне. Попробуйте ещё раз через минуту.', eClosed: 'Регистрация закрыта.',
       vb: 'Diamond Ball · 8 января 2027', fTitle: 'Регистрация на <em>бал</em>',
-      fLead: 'Одна форма на одного гостя. Билет придёт на школьную почту после проверки оплаты.',
+      fLead: 'Одна форма — один билет. Билет придёт на почту после проверки оплаты.',
       warn1: 'Перед оплатой, пожалуйста, убедитесь, что вы внимательно ознакомились с условиями оплаты!', warn2: 'Средства не подлежат возврату!',
       greet1: 'Дорогие учащиеся 10–11–12 классов! Мы с радостью объявляем об открытии регистрации на Diamond Ball в «Салтанат Сарайы», который пройдёт <b>8 января 2027 года</b>!',
       greet2: 'Перед заполнением формы мы просим вас и ваших родителей ознакомиться с Положением о проведении Diamond Ball, чтобы быть в курсе всех условий.',
@@ -422,16 +430,20 @@
       phone: 'Личный телефон', ePhone: 'Впишите номер мобильного, например +7 776 720 1101.', dPhone: 'Телефон',
       payRef: 'Перед оплатой внимательно прочитайте раздел <b>«Финансы и билеты на Diamond Ball»</b> в Положении.',
       q5: 'Если один билет покажут несколько раз, всем участникам обмана закроют вход на бал.',
-      forK: 'Билет для', forSt: 'Ученика NIS', forGu: 'Гостя не из NIS',
-      forHint: 'Регистрируете себя или другого ученика NIS? Впишите данные того, кто пойдёт на бал.',
-      forHintG: 'Гостя регистрирует ученик NIS, который его приглашает. Билет придёт на школьную почту приглашающего.',
-      parentG: '<b>Подтверждаю:</b> родитель или опекун гостя одобряет его участие в Diamond Ball.',
-      surnameG: 'Фамилия гостя', nameG: 'Имя гостя', phoneG: 'Телефон гостя', gradeG: 'Класс приглашающего', emailG: 'Почта приглашающего',
-      emailHintG: 'Сюда придёт билет гостя.', invT: 'Кто приглашает', inviter: 'Фамилия и имя приглашающего', eInv: 'Впишите, кто приглашает гостя.', guestOf: 'гость · {x}',
+      forK: 'Билет', forSt: 'Для себя', forGu: 'Для другого человека',
+      forHint: 'Впишите свои данные. Билет придёт на вашу школьную почту.',
+      forHintG: 'Платите за другого, например за пару? Билет придёт ему или ей на почту с пометкой, что его купили вы. Копия придёт вам.',
+      parentG: '<b>Подтверждаю:</b> родитель или опекун того, кому я покупаю билет, одобряет его участие в Diamond Ball.',
+      toT: 'Кому билет', surnameG: 'Фамилия получателя', nameG: 'Имя получателя', gradeG: 'Класс получателя',
+      nameHintG: 'Как в документах. Так имя будет написано в приглашении.',
+      toGuest: 'Не учится в NIS (гость)', toMail: 'Почта получателя', toMailHint: 'Сюда придёт билет. Если учится в NIS, лучше школьная почта.', eToMail: 'Впишите почту, например name@gmail.com.',
+      invT: 'Кто покупает', inviter: 'Ваши фамилия и имя', eInv: 'Впишите свои фамилию и имя.', buyerGrade: 'Ваш класс', eBuyerGrade: 'Впишите свой класс, например 11B.',
+      phoneG: 'Ваш телефон', emailG: 'Ваша школьная почта', emailHintG: 'Сюда придут копия билета и ответ по оплате.',
+      giftFrom: 'покупатель: {x}', dNextG: 'Когда оплату подтвердят, приглашение придёт на {email}, а копия — вам на школьную почту.',
       tierNow: 'сейчас', tierFrom: 'с {d}', tierTbd: 'дата позже',
       tierHint: 'Чем ближе бал, тем дороже билет. Переводите сумму, которая действует в день оплаты.',
       surname: 'Фамилия', name: 'Имя', nameHint: 'Как в документах, например: Мырзабай Еңлік. Так имя будет написано в приглашении.',
-      grade: 'Класс', eGrade: 'Впишите класс с буквой, например 11B (10–12, буквы A–G).', email: 'Школьная почта', emailHint: 'Одну почту можно указать для нескольких гостей, например если платите за пару.',
+      grade: 'Класс', eGrade: 'Впишите класс с буквой, например 11B (10–12, буквы A–G).', email: 'Школьная почта', emailHint: 'Сюда придёт ваш билет. Платите за пару? Выберите «Для другого человека».',
       payT: 'Реквизиты для оплаты', copy: 'Копировать', copied: 'Скопировано',
       priceK: 'Вход на бал для 10–12 классов',
       cmK: 'Комментарий к переводу', cmHint: 'В комментарии обязательно укажите ФИО и класс с буквой того, на чьё имя берётся билет. Платите за другого человека? Пишите его данные и в форме, и в комментарии.', cmEmpty: 'Фамилия Имя 11B',
@@ -473,7 +485,7 @@
       eBig: 'Файл 8 МБ-тан үлкен. Квитанцияның скриншотын жасап, соны тіркеңіз.', eNet: 'Сервермен байланыс жоқ. Интернетті тексеріп, «Өтінімді жіберу» батырмасын қайта басыңыз: өтінім қайталанбайды.',
       eServer: 'Біз жақта қате шықты. Бір минуттан кейін қайталап көріңіз.', eClosed: 'Тіркеу жабық.',
       vb: 'Diamond Ball · 2027 жылғы 8 қаңтар', fTitle: 'Балға <em>тіркелу</em>',
-      fLead: 'Бір форма бір қонаққа. Төлем тексерілгеннен кейін билет мектеп поштасына келеді.',
+      fLead: 'Бір форма — бір билет. Төлем тексерілгеннен кейін билет поштаға келеді.',
       warn1: 'Төлем жасамас бұрын, төлем шарттарымен толық танысқаныңызды өтінеміз!', warn2: 'Қаражат қайтарылмайды!',
       greet1: 'Құрметті 10-11-12 сынып оқушылары! Біз <b>2027 жылғы 8 қаңтарда</b> «Салтанат Сарайы»-нда өтетін Diamond Ball-ға тіркелудің ашылғанын қуана хабарлаймыз!',
       greet2: 'Тіркелу формасын толтырмас бұрын, біз сізден және сіздің ата-анаңыздан барлық шарттардан хабардар болу үшін Ережемен танысуды сұраймыз.',
@@ -482,16 +494,20 @@
       phone: 'Жеке ұялы телефон', ePhone: 'Ұялы телефон нөмірін жазыңыз, мысалы +7 776 720 1101.', dPhone: 'Телефон',
       payRef: 'Төлем жасамас бұрын, Ереженің <b>«Қаржы & Diamond Ball-ға билеттер»</b> бөлімімен мұқият танысыңыз.',
       q5: 'Бір билетті бірнеше рет көрсету жағдайы анықталса, алаяқтыққа қатысқан барлық оқушыларға балға келуге тыйым салынады.',
-      forK: 'Билет кімге', forSt: 'NIS оқушысына', forGu: 'NIS-тен емес қонаққа',
-      forHint: 'Өзіңізді немесе басқа NIS оқушысын тіркейсіз бе? Балға баратын адамның деректерін жазыңыз.',
-      forHintG: 'Қонақты оны шақырған NIS оқушысы тіркейді. Билет шақырушының мектеп поштасына келеді.',
-      parentG: '<b>Растаймын:</b> қонақтың ата-анасы (қамқоршысы) оның Diamond Ball-ға баруына рұқсат береді.',
-      surnameG: 'Қонақтың тегі', nameG: 'Қонақтың аты', phoneG: 'Қонақтың телефоны', gradeG: 'Шақырушының сыныбы', emailG: 'Шақырушының поштасы',
-      emailHintG: 'Қонақтың билеті осы поштаға келеді.', invT: 'Кім шақырады', inviter: 'Шақырушының тегі мен аты', eInv: 'Қонақты кім шақыратынын жазыңыз.', guestOf: 'қонақ · {x}',
+      forK: 'Билет', forSt: 'Өзіме', forGu: 'Басқа адамға',
+      forHint: 'Өз деректеріңізді жазыңыз. Билет мектеп поштаңызға келеді.',
+      forHintG: 'Басқа адам үшін, мысалы жұбыңыз үшін төлейсіз бе? Билет соның поштасына келеді және оны сіз сатып алғаныңыз жазылады. Көшірмесі сізге келеді.',
+      parentG: '<b>Растаймын:</b> билет алатын адамның ата-анасы (қамқоршысы) оның Diamond Ball-ға баруына рұқсат береді.',
+      toT: 'Билет кімге', surnameG: 'Алушының тегі', nameG: 'Алушының аты', gradeG: 'Алушының сыныбы',
+      nameHintG: 'Құжаттағыдай жазыңыз. Шақыруда дәл солай жазылады.',
+      toGuest: 'NIS-те оқымайды (қонақ)', toMail: 'Алушының поштасы', toMailHint: 'Билет осы поштаға келеді. NIS-те оқыса, мектеп поштасы жақсырақ.', eToMail: 'Поштаны жазыңыз, мысалы name@gmail.com.',
+      invT: 'Кім сатып алады', inviter: 'Сіздің тегіңіз бен атыңыз', eInv: 'Өз тегіңіз бен атыңызды жазыңыз.', buyerGrade: 'Сіздің сыныбыңыз', eBuyerGrade: 'Сыныбыңызды жазыңыз, мысалы 11B.',
+      phoneG: 'Сіздің телефоныңыз', emailG: 'Сіздің мектеп поштаңыз', emailHintG: 'Билеттің көшірмесі мен төлем бойынша жауап осында келеді.',
+      giftFrom: 'сатып алған: {x}', dNextG: 'Төлем расталғанда шақыру {email} поштасына, ал көшірмесі сіздің мектеп поштаңызға келеді.',
       tierNow: 'қазір', tierFrom: '{d} бастап', tierTbd: 'күні кейін',
       tierHint: 'Бал жақындаған сайын билет қымбаттайды. Төлем күні қолданыстағы соманы аударыңыз.',
       surname: 'Тегі', name: 'Аты', nameHint: 'Құжаттағыдай жазыңыз, мысалы: Мырзабай Еңлік. Шақыруда дәл солай жазылады.',
-      grade: 'Сынып', eGrade: 'Сыныбыңызды әрпімен жазыңыз, мысалы 11B (10–12, A–G әріптері).', email: 'Мектеп поштасы', emailHint: 'Бір поштаны бірнеше қонаққа көрсетуге болады, мысалы, жұбыңыз үшін төлесеңіз.',
+      grade: 'Сынып', eGrade: 'Сыныбыңызды әрпімен жазыңыз, мысалы 11B (10–12, A–G әріптері).', email: 'Мектеп поштасы', emailHint: 'Билетіңіз осы поштаға келеді. Жұбыңыз үшін төлейсіз бе? «Басқа адамға» таңдаңыз.',
       payT: 'Төлем үшін деректемелер', copy: 'Көшіру', copied: 'Көшірілді',
       priceK: '10–12 сыныптар үшін балға кіру құны',
       cmK: 'Аударымға түсініктеме', cmHint: 'Түсініктемеде билет кімнің атына алынса, соның аты-жөнін және сыныбын әрпімен міндетті түрде көрсетіңіз. Басқа адам үшін төлесеңіз, формада да, түсініктемеде де соның деректерін жазыңыз.', cmEmpty: 'Тегі Аты 11B',
@@ -533,7 +549,7 @@
       eBig: 'The file is over 8 MB. Take a screenshot of the receipt and attach that instead.', eNet: 'Can’t reach the server. Check your connection and press “Submit application” again: it won’t create a duplicate.',
       eServer: 'Something went wrong on our side. Please try again in a minute.', eClosed: 'Registration is closed.',
       vb: 'Diamond Ball · 8 January 2027', fTitle: 'Register for the <em>ball</em>',
-      fLead: 'One form per guest. Your ticket arrives at your school email once payment is checked.',
+      fLead: 'One form, one ticket. It arrives by email once payment is checked.',
       warn1: 'Before paying, please make sure you have read the payment terms carefully!', warn2: 'Payments are non-refundable!',
       greet1: 'Dear students of grades 10–12! We are delighted to announce that registration is open for the Diamond Ball at Saltanat Saraiy on <b>8 January 2027</b>!',
       greet2: 'Before filling in the form, please read the Diamond Ball Regulations together with your parents so you know all the conditions.',
@@ -542,16 +558,20 @@
       phone: 'Personal mobile', ePhone: 'Enter your mobile number, e.g. +7 776 720 1101.', dPhone: 'Phone',
       payRef: 'Before paying, carefully read the <b>“Finance & Diamond Ball tickets”</b> section of the Regulations.',
       q5: 'If one ticket is shown more than once, everyone involved will be banned from the ball.',
-      forK: 'Ticket for', forSt: 'NIS student', forGu: 'Guest from outside NIS',
-      forHint: 'Registering yourself or another NIS student? Enter the details of the person going to the ball.',
-      forHintG: 'A NIS student registers the guest they invite. The ticket goes to the inviting student’s school email.',
-      parentG: '<b>I confirm</b> that the guest’s parent or guardian approves their attendance at the Diamond Ball.',
-      surnameG: 'Guest’s surname', nameG: 'Guest’s name', phoneG: 'Guest’s mobile', gradeG: 'Inviting student’s grade', emailG: 'Inviting student’s email',
-      emailHintG: 'The guest’s ticket will be sent here.', invT: 'Who is inviting', inviter: 'Inviting student’s full name', eInv: 'Enter who is inviting the guest.', guestOf: 'guest · {x}',
+      forK: 'Ticket', forSt: 'For me', forGu: 'For someone else',
+      forHint: 'Enter your own details. The ticket goes to your school email.',
+      forHintG: 'Paying for someone else, e.g. your partner? The ticket goes to their email and says you bought it. You get a copy.',
+      parentG: '<b>I confirm</b> that the parent or guardian of the person I am buying for approves their attendance at the Diamond Ball.',
+      toT: 'Ticket for', surnameG: 'Their surname', nameG: 'Their name', gradeG: 'Their grade',
+      nameHintG: 'As in their documents. This is how it appears on the invitation.',
+      toGuest: 'Not a NIS student (guest)', toMail: 'Their email', toMailHint: 'The ticket goes here. If they study at NIS, their school email is best.', eToMail: 'Enter an email, e.g. name@gmail.com.',
+      invT: 'Who is paying', inviter: 'Your full name', eInv: 'Enter your full name.', buyerGrade: 'Your grade', eBuyerGrade: 'Enter your grade, e.g. 11B.',
+      phoneG: 'Your mobile', emailG: 'Your school email', emailHintG: 'A copy of the ticket and the payment answer come here.',
+      giftFrom: 'paid by {x}', dNextG: 'Once payment is confirmed, the invitation goes to {email} and a copy to your school email.',
       tierNow: 'now', tierFrom: 'from {d}', tierTbd: 'date TBA',
       tierHint: 'Tickets get more expensive closer to the ball. Transfer the price that applies on the day you pay.',
       surname: 'Surname', name: 'Name', nameHint: 'As in your documents, e.g. Myrzabai Enlik. This is how it appears on the invitation.',
-      grade: 'Grade', eGrade: 'Enter your grade with its letter, e.g. 11B (10–12, letters A–G).', email: 'School email', emailHint: 'You can use one email for several guests, for example if you pay for your partner.',
+      grade: 'Grade', eGrade: 'Enter your grade with its letter, e.g. 11B (10–12, letters A–G).', email: 'School email', emailHint: 'Your ticket comes here. Paying for your partner? Choose “For someone else”.',
       payT: 'Payment details', copy: 'Copy', copied: 'Copied',
       priceK: 'Ball entry for grades 10–12',
       cmK: 'Transfer comment', cmHint: 'The comment must have the full name and grade (with letter) of the person the ticket is for. Paying for someone else? Put their details in both the form and the comment.', cmEmpty: 'Surname Name 11B',
@@ -599,7 +619,9 @@
 
   const $ = id => document.getElementById(id);
   const inSur = $('inSur'), inName = $('inName'), inGrade = $('inGrade'), inPhone = $('inPhone'), inMail = $('inMail'),
-        inFile = $('inFile'), inAgree = $('inAgree'), inParent = $('inParent'), inInv = $('inInv');
+        inFile = $('inFile'), inAgree = $('inAgree'), inParent = $('inParent'), inInv = $('inInv'),
+        inToGuest = $('inToGuest'), inToMail = $('inToMail'), inBuyerGrade = $('inBuyerGrade');
+  const ANY_EMAIL = /^[a-z0-9][a-z0-9._%+\-]*@[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)*\.[a-z]{2,}$/i;
 
   let cfg = null;            // {open, polozhenieUrl, tiers, current}
   let guestMode = false;
@@ -718,26 +740,42 @@
   inSur.addEventListener('input', () => setErr('fSur', null));
   inName.addEventListener('input', () => setErr('fName', null));
   inInv.addEventListener('input', () => setErr('fInv', null));
+  inBuyerGrade.addEventListener('input', () => { if (normGrade(inBuyerGrade.value)) setErr('fBuyerGrade', null); paintComment(); });
+  inBuyerGrade.addEventListener('blur', () => { const g = normGrade(inBuyerGrade.value); if (g) inBuyerGrade.value = g; setErr('fBuyerGrade', inBuyerGrade.value.trim() && !g ? 'eBuyerGrade' : null); });
+  inToMail.addEventListener('input', () => { if (ANY_EMAIL.test(inToMail.value.trim())) setErr('fToMail', null); });
+  inToMail.addEventListener('blur', () => { const v = inToMail.value.trim(); setErr('fToMail', v && !ANY_EMAIL.test(v) ? 'eToMail' : null); });
+  inToGuest.addEventListener('change', paintHolder);
   inParent.addEventListener('change', () => { if (inParent.checked) setErr('fParent', null); });
   inAgree.addEventListener('change', () => { if (inAgree.checked) setErr('fAgree', null); });
 
   // ---------- who the ticket is for ----------
+  // «Для себя»: the person's own details. «Для другого»: the holder on top (+ their email), the buyer in the «Кто покупает» box.
   function setMode(g) {
     guestMode = g;
-    const rowGP = $('rowGP'), fGrade = $('fGrade'), fPhone = $('fPhone'), mailWrap = $('mailWrap'), invBox = $('invBox');
-    if (g) { $('rowInv').appendChild(fGrade); invBox.appendChild(mailWrap); rowGP.classList.add('one'); }
-    else { rowGP.insertBefore(fGrade, fPhone); rowGP.after(mailWrap); rowGP.classList.remove('one'); setErr('fInv', null); }
-    invBox.hidden = !g;
+    const rowGP = $('rowGP'), fPhone = $('fPhone'), mailWrap = $('mailWrap'), invBox = $('invBox');
+    if (g) { invBox.appendChild(fPhone); invBox.appendChild(mailWrap); }
+    else { rowGP.appendChild(fPhone); $('fToMail').after(mailWrap); ['fInv', 'fBuyerGrade', 'fToMail'].forEach(id => setErr(id, null)); }
+    rowGP.classList.toggle('one', g);
+    invBox.hidden = !g; $('toHead').hidden = !g; $('fToGuest').hidden = !g; $('fToMail').hidden = !g;
     document.querySelectorAll('.seg label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+    paintHolder();
     paint();
   }
-  document.querySelectorAll('input[name=for]').forEach(r => r.addEventListener('change', () => setMode(r.value === 'gu')));
+  /** A guest from outside NIS has no class. */
+  function paintHolder() {
+    const noClass = guestMode && inToGuest.checked;
+    $('fGrade').hidden = noClass;
+    if (noClass) setErr('fGrade', null);
+    paintComment();
+  }
+  document.querySelectorAll('input[name=for]').forEach(r => r.addEventListener('change', () => setMode(r.value === 'gift')));
 
   // ---------- transfer comment ----------
   function commentText() {
     const s = inSur.value.trim(), n = inName.value.trim();
-    const g = normGrade(inGrade.value) || inGrade.value.trim();
-    return (s || n || g) ? [s, n, guestMode ? 'гость' : '', g].filter(Boolean).join(' ') : '';
+    const toGuest = guestMode && inToGuest.checked;
+    const g = toGuest ? (normGrade(inBuyerGrade.value) || inBuyerGrade.value.trim()) : (normGrade(inGrade.value) || inGrade.value.trim());
+    return (s || n || g) ? [s, n, toGuest ? 'гость' : '', g].filter(Boolean).join(' ') : '';
   }
   function paintComment() { $('cmText').textContent = commentText() || T[lang].cmEmpty; }
   [inSur, inName].forEach(el => el.addEventListener('input', paintComment));
@@ -807,7 +845,7 @@
 
   // ---------- submit ----------
   const FIELD = { surname: ['fSur', 'eSur'], name: ['fName', 'eName'], klass: ['fGrade', 'eGrade'], phone: ['fPhone', 'ePhone'], email: ['fMail', 'eMail'],
-                  inviter: ['fInv', 'eInv'], receipt: ['fFile', 'eFile'], agree: ['fAgree', 'eAgree'], parentOk: ['fParent', 'ePar'] };
+                  buyerName: ['fInv', 'eInv'], buyerKlass: ['fBuyerGrade', 'eBuyerGrade'], toEmail: ['fToMail', 'eToMail'], receipt: ['fFile', 'eFile'], agree: ['fAgree', 'eAgree'], parentOk: ['fParent', 'ePar'] };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   /** POST with up to 3 retries on network errors and "busy". The same submissionId makes retries safe. */
@@ -829,10 +867,13 @@
     e.preventDefault();
     setFormErr(null);
     const sur = inSur.value.trim(), nm = inName.value.trim(), mail = inMail.value.trim(), phone = normPhone(inPhone.value), grade = normGrade(inGrade.value), inv = inInv.value.trim();
+    const toGuest = guestMode && inToGuest.checked, toMail = inToMail.value.trim(), buyerGrade = normGrade(inBuyerGrade.value);
     setErr('fParent', inParent.checked ? null : 'ePar');
     setErr('fSur', sur ? null : 'eSur');
     setErr('fName', nm ? null : 'eName');
-    setErr('fGrade', grade ? null : 'eGrade'); if (grade) inGrade.value = grade;
+    setErr('fGrade', toGuest || grade ? null : 'eGrade'); if (grade) inGrade.value = grade;
+    setErr('fToMail', !guestMode || ANY_EMAIL.test(toMail) ? null : 'eToMail');
+    setErr('fBuyerGrade', !guestMode || buyerGrade ? null : 'eBuyerGrade'); if (buyerGrade) inBuyerGrade.value = buyerGrade;
     setErr('fPhone', phone ? null : 'ePhone'); if (phone) inPhone.value = phone;
     setErr('fMail', SCHOOL_DOMAIN.test(mail) ? null : 'eMail');
     setErr('fInv', !guestMode || inv ? null : 'eInv');
@@ -848,14 +889,16 @@
       const r = await prepareReceipt(file);
       if (r.blob.size > MAX_BYTES) { setErr('fFile', 'eBig'); $('fFile').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       const data = await post({
-        action: 'register', submissionId, type: guestMode ? 'guest' : 'student',
-        surname: sur, name: nm, klass: grade, phone, email: mail, inviter: guestMode ? inv : '',
+        action: 'register', submissionId, type: guestMode ? 'gift' : 'self',
+        surname: sur, name: nm, klass: toGuest ? '' : grade, phone, email: mail,
+        toGuest, toEmail: guestMode ? toMail : '', buyerName: guestMode ? inv : '', buyerKlass: guestMode ? buyerGrade : '',
         parentOk: inParent.checked, agree: inAgree.checked,
         receipt: { name: r.name, mime: r.mime, data: await toBase64(r.blob) },
       });
       if (data.ok) {
-        done = { id: data.id, amount: data.amount, email: mail, phone, file: file.name, name: guestMode ? inv : nm,
-                 full: sur + ' ' + nm + ', ' + (guestMode ? T[lang].guestOf.replace('{x}', inv + ', ' + grade) : grade) };
+        const holder = sur + ' ' + nm + ', ' + (toGuest ? T[lang].dGuest : grade);
+        done = { id: data.id, amount: data.amount, email: guestMode ? toMail : mail, phone, file: file.name, name: guestMode ? inv : nm,
+                 full: guestMode ? holder + ' · ' + T[lang].giftFrom.replace('{x}', inv + ', ' + buyerGrade) : holder };
         submissionId = newId();
         bar.style.width = '100%';
         paint();
@@ -881,6 +924,7 @@
 
   $('anotherBtn').addEventListener('click', () => {
     inSur.value = ''; inName.value = ''; inInv.value = ''; inFile.value = ''; file = null;
+    inToMail.value = ''; inToGuest.checked = false; paintHolder();
     inAgree.checked = false; inParent.checked = false; done = null;
     paint(); show('form');
     setTimeout(() => inSur.focus(), 50);
