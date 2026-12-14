@@ -454,7 +454,7 @@
       invT: 'Кто покупает', inviter: 'Ваши фамилия и имя', eInv: 'Впишите свои фамилию и имя.', buyerGrade: 'Ваш класс', eBuyerGrade: 'Впишите свой класс, например 11B.',
       phoneG: 'Ваш телефон', emailG: 'Ваша школьная почта', emailHintG: 'Сюда придут копия билета и ответ по оплате.',
       giftFrom: 'покупатель: {x}', dNextG: 'Когда оплату подтвердят, приглашение придёт на {email}, а копия — вам на школьную почту.',
-      tierNow: 'сейчас', tierFrom: 'с {d}', tierTbd: 'дата позже', tierLeft: 'осталось {n} из {m}', tierSold: 'распродано',
+      tierNow: 'сейчас', tierFrom: 'с {d}', tierTbd: 'дата позже', tierUntil: 'до {d}', tierLeft: 'осталось {n} из {m}', tierSold: 'распродано',
       tierChanged: '{x} закончился — цена теперь {a}.',
       soldT: 'Билеты <em>распроданы</em>', soldP: 'Все билеты на Diamond Ball проданы. Следите за новостями Самоуправления.',
       dPriceNote: 'Пока вы заполняли форму, {x} закончился. Ваша заявка — по тарифу {t}: {a}.',
@@ -521,7 +521,7 @@
       invT: 'Кім сатып алады', inviter: 'Сіздің тегіңіз бен атыңыз', eInv: 'Өз тегіңіз бен атыңызды жазыңыз.', buyerGrade: 'Сіздің сыныбыңыз', eBuyerGrade: 'Сыныбыңызды жазыңыз, мысалы 11B.',
       phoneG: 'Сіздің телефоныңыз', emailG: 'Сіздің мектеп поштаңыз', emailHintG: 'Билеттің көшірмесі мен төлем бойынша жауап осында келеді.',
       giftFrom: 'сатып алған: {x}', dNextG: 'Төлем расталғанда шақыру {email} поштасына, ал көшірмесі сіздің мектеп поштаңызға келеді.',
-      tierNow: 'қазір', tierFrom: '{d} бастап', tierTbd: 'күні кейін', tierLeft: 'қалды: {n} / {m}', tierSold: 'сатылып кетті',
+      tierNow: 'қазір', tierFrom: '{d} бастап', tierTbd: 'күні кейін', tierUntil: '{d} дейін', tierLeft: 'қалды: {n} / {m}', tierSold: 'сатылып кетті',
       tierChanged: '{x} аяқталды — баға енді {a}.',
       soldT: 'Билеттер <em>сатылып кетті</em>', soldP: 'Diamond Ball-ға барлық билеттер сатылды. Өзін-өзі басқару жаңалықтарын қадағалаңыз.',
       dPriceNote: 'Форманы толтырып жатқанда {x} аяқталды. Өтініміңіз {t} тарифі бойынша: {a}.',
@@ -588,7 +588,7 @@
       invT: 'Who is paying', inviter: 'Your full name', eInv: 'Enter your full name.', buyerGrade: 'Your grade', eBuyerGrade: 'Enter your grade, e.g. 11B.',
       phoneG: 'Your mobile', emailG: 'Your school email', emailHintG: 'A copy of the ticket and the payment answer come here.',
       giftFrom: 'paid by {x}', dNextG: 'Once payment is confirmed, the invitation goes to {email} and a copy to your school email.',
-      tierNow: 'now', tierFrom: 'from {d}', tierTbd: 'date TBA', tierLeft: '{n} of {m} left', tierSold: 'sold out',
+      tierNow: 'now', tierFrom: 'from {d}', tierTbd: 'date TBA', tierUntil: 'until {d}', tierLeft: '{n} of {m} left', tierSold: 'sold out',
       tierChanged: '{x} has sold out — the price is now {a}.',
       soldT: 'Tickets are <em>sold out</em>', soldP: 'Every ticket for the Diamond Ball is gone. Follow the Student Council for news.',
       dPriceNote: 'While you were filling in the form, {x} sold out. Your application is at {t}: {a}.',
@@ -751,7 +751,10 @@
     $('priceNow').textContent = fmtAmt(shown.amount);
     $('tiers').innerHTML = cfg.tiers.map((x, i) => {
       const past = c < 0 || i < c || x.full;
-      const when = x.full ? t.tierSold : i === c ? t.tierNow : x.from ? t.tierFrom.replace('{d}', fmtD(x.from)) : t.tierTbd;
+      // No start date of its own, but the next tier has one: it runs until the day before (e.g. «до 31.12»).
+      const nx = cfg.tiers[i + 1], until = nx && nx.from ? fmtD(new Date(Date.parse(nx.from + 'T00:00:00Z') - 864e5).toISOString()) : '';
+      const when = x.full ? t.tierSold : i === c ? (until ? t.tierNow + ' · ' + t.tierUntil.replace('{d}', until) : t.tierNow)
+        : x.from ? t.tierFrom.replace('{d}', fmtD(x.from)) : until ? t.tierUntil.replace('{d}', until) : t.tierTbd;
       const left = x.limit && !x.full && !(i < c) ? '<span class="left">' + esc(t.tierLeft.replace('{n}', x.left).replace('{m}', x.limit)) + '</span>' : '';
       return '<li class="' + (i === c ? 'on' : past ? 'past' : '') + '"><b>' + esc(x.name) + '</b><span class="a">' + fmtAmt(x.amount) +
         '</span><span class="w">' + esc(when) + '</span>' + left + '</li>';
