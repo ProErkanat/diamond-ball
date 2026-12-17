@@ -439,7 +439,7 @@
       warn1: 'Перед оплатой, пожалуйста, убедитесь, что вы внимательно ознакомились с условиями оплаты!', warn2: 'Средства не подлежат возврату!',
       greet1: 'Дорогие учащиеся 10–11–12 классов! Мы с радостью объявляем об открытии регистрации на Diamond Ball в «Салтанат Сарайы», который пройдёт <b>8 января 2027 года</b>!',
       greet2: 'Перед заполнением формы мы просим вас и ваших родителей ознакомиться с Положением о проведении Diamond Ball, чтобы быть в курсе всех условий.',
-      docT: 'Положение о проведении Diamond Ball', docS: 'PDF · прочитайте вместе с родителями', docSoon: 'скоро',
+      docT: 'Положение о проведении Diamond Ball', docS: 'KZ · RU · EN · прочитайте вместе с родителями', docSoon: 'скоро',
       parent: '<b>Подтверждаю:</b> мой родитель или опекун одобряет моё посещение Diamond Ball.', ePar: 'Без согласия опекуна регистрация невозможна.',
       phone: 'Личный телефон', ePhone: 'Впишите номер мобильного, например +7 776 720 1101.', dPhone: 'Телефон',
       payRef: 'Перед оплатой внимательно прочитайте раздел <b>«Финансы и билеты на Diamond Ball»</b> в Положении.',
@@ -506,7 +506,7 @@
       warn1: 'Төлем жасамас бұрын, төлем шарттарымен толық танысқаныңызды өтінеміз!', warn2: 'Қаражат қайтарылмайды!',
       greet1: 'Құрметті 10-11-12 сынып оқушылары! Біз <b>2027 жылғы 8 қаңтарда</b> «Салтанат Сарайы»-нда өтетін Diamond Ball-ға тіркелудің ашылғанын қуана хабарлаймыз!',
       greet2: 'Тіркелу формасын толтырмас бұрын, біз сізден және сіздің ата-анаңыздан барлық шарттардан хабардар болу үшін Ережемен танысуды сұраймыз.',
-      docT: 'Diamond Ball-ды өткізу Ережесі', docS: 'PDF · ата-анаңызбен бірге оқыңыз', docSoon: 'жақында',
+      docT: 'Diamond Ball-ды өткізу Ережесі', docS: 'KZ · RU · EN · ата-анаңызбен бірге оқыңыз', docSoon: 'жақында',
       parent: '<b>Растаймын:</b> ата-анам (қамқоршым) Diamond Ball-ға баруыма рұқсат береді.', ePar: 'Қамқоршының рұқсатынсыз тіркелу мүмкін емес.',
       phone: 'Жеке ұялы телефон', ePhone: 'Ұялы телефон нөмірін жазыңыз, мысалы +7 776 720 1101.', dPhone: 'Телефон',
       payRef: 'Төлем жасамас бұрын, Ереженің <b>«Қаржы & Diamond Ball-ға билеттер»</b> бөлімімен мұқият танысыңыз.',
@@ -573,7 +573,7 @@
       warn1: 'Before paying, please make sure you have read the payment terms carefully!', warn2: 'Payments are non-refundable!',
       greet1: 'Dear students of grades 10–12! We are delighted to announce that registration is open for the Diamond Ball at Saltanat Saraiy on <b>8 January 2027</b>!',
       greet2: 'Before filling in the form, please read the Diamond Ball Regulations together with your parents so you know all the conditions.',
-      docT: 'Diamond Ball Regulations', docS: 'PDF · read it with your parents', docSoon: 'soon',
+      docT: 'Diamond Ball Regulations', docS: 'KZ · RU · EN · read it with your parents', docSoon: 'soon',
       parent: '<b>I confirm</b> that my parent or guardian approves my attendance at the Diamond Ball.', ePar: 'You can’t register without your guardian’s approval.',
       phone: 'Personal mobile', ePhone: 'Enter your mobile number, e.g. +7 776 720 1101.', dPhone: 'Phone',
       payRef: 'Before paying, carefully read the <b>“Finance & Diamond Ball tickets”</b> section of the Regulations.',
@@ -743,7 +743,6 @@
 
   // ---------- price tiers ----------
   const fmtAmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
-  const fmtD = iso => iso.slice(8, 10) + '.' + iso.slice(5, 7);
   function paintTiers() {
     if (!cfg || !cfg.tiers || !cfg.tiers.length) return;
     const t = T[lang], c = cfg.current;
@@ -751,11 +750,10 @@
     $('priceNow').textContent = fmtAmt(shown.amount);
     $('tiers').innerHTML = cfg.tiers.map((x, i) => {
       const past = c < 0 || i < c || x.full;
-      // No start date of its own, but the next tier has one: it runs until the day before (e.g. «до 31.12»).
-      const nx = cfg.tiers[i + 1], until = nx && nx.from ? fmtD(new Date(Date.parse(nx.from + 'T00:00:00Z') - 864e5).toISOString()) : '';
-      const when = x.full ? t.tierSold : i === c ? (until ? t.tierNow + ' · ' + t.tierUntil.replace('{d}', until) : t.tierNow)
-        : x.from ? t.tierFrom.replace('{d}', fmtD(x.from)) : until ? t.tierUntil.replace('{d}', until) : t.tierTbd;
-      const left = x.limit && !x.full && !(i < c) ? '<span class="left">' + esc(t.tierLeft.replace('{n}', x.left).replace('{m}', x.limit)) + '</span>' : '';
+      // SC decision 2026-12-17: the page shows no tier dates and no tickets-left counts.
+      // Both still live in «Цены» and still drive which tier is current on the server.
+      const when = x.full ? t.tierSold : i === c ? t.tierNow : '';
+      const left = '';
       return '<li class="' + (i === c ? 'on' : past ? 'past' : '') + '"><b>' + esc(x.name) + '</b><span class="a">' + fmtAmt(x.amount) +
         '</span><span class="w">' + esc(when) + '</span>' + left + '</li>';
     }).join('');

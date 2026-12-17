@@ -481,7 +481,7 @@
     const t = sales.tiers[sales.current];
     add('b', '', t.name);
     add('span', '', fmtAmt(t.amount));
-    if (t.limit) add('span', 'n', I[lang].liveLeft.replace('{n}', t.left).replace('{m}', t.limit));
+    // Tickets-left count hidden (SC decision 2026-12-17); the limit still works on the server.
   }
   async function loadSales() {
     const api = window.BALLPASS_API;
