@@ -450,7 +450,7 @@
       parentG: '<b>Подтверждаю:</b> родитель или опекун того, кому я покупаю билет, одобряет его участие в Diamond Ball.',
       toT: 'Кому билет', surnameG: 'Фамилия получателя', nameG: 'Имя получателя', gradeG: 'Класс получателя',
       nameHintG: 'Как в документах. Так имя будет написано в приглашении.',
-      toGuest: 'Не учится в NIS (гость)', toMail: 'Почта получателя', toMailHint: 'Сюда придёт билет. Если учится в NIS, лучше школьная почта.', eToMail: 'Впишите почту, например name@gmail.com.',
+      toGuest: 'Не учится в NIS (гость)', toMail: 'Почта получателя', toMailHint: 'Сюда придёт билет. Лучше школьная почта.', eToMail: 'Впишите почту, например name@gmail.com.',
       invT: 'Кто покупает', inviter: 'Ваши фамилия и имя', eInv: 'Впишите свои фамилию и имя.', buyerGrade: 'Ваш класс', eBuyerGrade: 'Впишите свой класс, например 11B.',
       phoneG: 'Ваш телефон', emailG: 'Ваша школьная почта', emailHintG: 'Сюда придут копия билета и ответ по оплате.',
       giftFrom: 'покупатель: {x}', dNextG: 'Когда оплату подтвердят, приглашение придёт на {email}, а копия — вам на школьную почту.',
@@ -517,7 +517,7 @@
       parentG: '<b>Растаймын:</b> билет алатын адамның ата-анасы (қамқоршысы) оның Diamond Ball-ға баруына рұқсат береді.',
       toT: 'Билет кімге', surnameG: 'Алушының тегі', nameG: 'Алушының аты', gradeG: 'Алушының сыныбы',
       nameHintG: 'Құжаттағыдай жазыңыз. Шақыруда дәл солай жазылады.',
-      toGuest: 'NIS-те оқымайды (қонақ)', toMail: 'Алушының поштасы', toMailHint: 'Билет осы поштаға келеді. NIS-те оқыса, мектеп поштасы жақсырақ.', eToMail: 'Поштаны жазыңыз, мысалы name@gmail.com.',
+      toGuest: 'NIS-те оқымайды (қонақ)', toMail: 'Алушының поштасы', toMailHint: 'Билет осы поштаға келеді. Мектеп поштасы жақсырақ.', eToMail: 'Поштаны жазыңыз, мысалы name@gmail.com.',
       invT: 'Кім сатып алады', inviter: 'Сіздің тегіңіз бен атыңыз', eInv: 'Өз тегіңіз бен атыңызды жазыңыз.', buyerGrade: 'Сіздің сыныбыңыз', eBuyerGrade: 'Сыныбыңызды жазыңыз, мысалы 11B.',
       phoneG: 'Сіздің телефоныңыз', emailG: 'Сіздің мектеп поштаңыз', emailHintG: 'Билеттің көшірмесі мен төлем бойынша жауап осында келеді.',
       giftFrom: 'сатып алған: {x}', dNextG: 'Төлем расталғанда шақыру {email} поштасына, ал көшірмесі сіздің мектеп поштаңызға келеді.',
@@ -584,7 +584,7 @@
       parentG: '<b>I confirm</b> that the parent or guardian of the person I am buying for approves their attendance at the Diamond Ball.',
       toT: 'Ticket for', surnameG: 'Their surname', nameG: 'Their name', gradeG: 'Their grade',
       nameHintG: 'As in their documents. This is how it appears on the invitation.',
-      toGuest: 'Not a NIS student (guest)', toMail: 'Their email', toMailHint: 'The ticket goes here. If they study at NIS, their school email is best.', eToMail: 'Enter an email, e.g. name@gmail.com.',
+      toGuest: 'Not a NIS student (guest)', toMail: 'Their email', toMailHint: 'The ticket goes here. Their school email is best.', eToMail: 'Enter an email, e.g. name@gmail.com.',
       invT: 'Who is paying', inviter: 'Your full name', eInv: 'Enter your full name.', buyerGrade: 'Your grade', eBuyerGrade: 'Enter your grade, e.g. 11B.',
       phoneG: 'Your mobile', emailG: 'Your school email', emailHintG: 'A copy of the ticket and the payment answer come here.',
       giftFrom: 'paid by {x}', dNextG: 'Once payment is confirmed, the invitation goes to {email} and a copy to your school email.',
@@ -813,7 +813,7 @@
     if (g) { invBox.appendChild(fPhone); invBox.appendChild(mailWrap); }
     else { rowGP.appendChild(fPhone); $('fToMail').after(mailWrap); ['fInv', 'fBuyerGrade', 'fToMail'].forEach(id => setErr(id, null)); }
     rowGP.classList.toggle('one', g);
-    invBox.hidden = !g; $('toHead').hidden = !g; $('fToGuest').hidden = !g; $('fToMail').hidden = !g;
+    invBox.hidden = !g; $('toHead').hidden = !g; $('fToGuest').hidden = true; /* no outside guests (Положение 3.3) */ $('fToMail').hidden = !g;
     document.querySelectorAll('.seg label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
     paintHolder();
     paint();
